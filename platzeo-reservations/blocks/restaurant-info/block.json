@@ -1,0 +1,49 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "platzeo/restaurant-info",
+	"version": "1.3.1",
+	"title": "platzeo Restaurant-Info",
+	"description": "Zeigt Name, Adresse, Öffnungszeiten und Telefonnummer Ihres Restaurants.",
+	"category": "embed",
+	"textdomain": "platzeo-reservations",
+	"icon": "store",
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"restaurant": {
+			"type": "string"
+		},
+		"showName": {
+			"type": "boolean",
+			"default": true
+		},
+		"showAddress": {
+			"type": "boolean",
+			"default": true
+		},
+		"showPhone": {
+			"type": "boolean",
+			"default": true
+		},
+		"showHours": {
+			"type": "boolean",
+			"default": true
+		},
+		"showCuisine": {
+			"type": "boolean",
+			"default": false
+		},
+		"layout": {
+			"type": "string",
+			"default": "card"
+		},
+		"theme": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./editor.css"
+}

@@ -1,0 +1,41 @@
+.platzeo-booking-form-preview {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 200px;
+	padding: 40px 24px;
+	background: #f8f9fa;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+	text-align: center;
+}
+
+.platzeo-booking-form-preview__icon {
+	margin-bottom: 12px;
+	color: #757575;
+}
+
+.platzeo-booking-form-preview__icon .dashicon,
+.platzeo-booking-form-preview__icon svg {
+	width: 48px;
+	height: 48px;
+}
+
+.platzeo-booking-form-preview__label {
+	font-size: 16px;
+	font-weight: 600;
+	color: #1e1e1e;
+	margin-bottom: 4px;
+}
+
+.platzeo-booking-form-preview__restaurant {
+	font-size: 14px;
+	color: #757575;
+}
+
+.platzeo-booking-form-preview__hint {
+	margin-top: 8px;
+	font-size: 13px;
+	color: #757575;
+}

@@ -1,0 +1,67 @@
+name: CI
+
+# Checks the plugin source and builds the zip.
+#
+# The released zip (platzeo-reservations.zip) is committed, because the very
+# same file is served from the web app (web/public/platzeo-reservations.zip).
+# This workflow checks that it holds exactly the files of the source folder,
+# so a change to the source without a rebuilt zip fails here.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+
+      - name: PHP syntax
+        run: |
+          status=0
+          while IFS= read -r -d '' file; do
+            php -l "$file" > /dev/null || status=1
+          done < <(find platzeo-reservations -name '*.php' -print0)
+          exit $status
+
+      - name: JSON files
+        run: |
+          status=0
+          while IFS= read -r -d '' file; do
+            python3 -m json.tool "$file" > /dev/null || { echo "::error file=$file::not valid JSON"; status=1; }
+          done < <(find platzeo-reservations -name '*.json' -print0)
+          exit $status
+
+      - name: The committed zip holds exactly the source
+        run: |
+          mkdir -p "$RUNNER_TEMP/unzipped"
+          unzip -q platzeo-reservations.zip -d "$RUNNER_TEMP/unzipped"
+          diff -r platzeo-reservations "$RUNNER_TEMP/unzipped/platzeo-reservations"
+
+      # build-zip.ps1 also checks that header, constant, readme, blocks and
+      # translations agree on the version.
+      - name: Build the zip from the source
+        shell: pwsh
+        run: |
+          ./build-zip.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: platzeo-reservations
+          path: platzeo-reservations.zip
+          retention-days: 30

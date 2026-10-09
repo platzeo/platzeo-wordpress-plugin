@@ -1,0 +1,695 @@
+# Copyright (C) 2026 platzeo
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: platzeo Reservations 1.3.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/platzeo-reservations\n"
+"Last-Translator: platzeo\n"
+"Language-Team: English\n"
+"Language: en_US\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-08T12:00:00+00:00
+"
+"PO-Revision-Date: 2026-10-08 12:00+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: platzeo-reservations\n"
+
+#. Plugin Name of the plugin
+#: platzeo-reservations.php
+#: includes/class-platzeo-auth.php:508
+#: includes/class-platzeo-settings.php:61
+#: includes/class-platzeo-settings.php:62
+msgid "platzeo Reservations"
+msgstr "platzeo Reservations"
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: platzeo-reservations.php
+msgid "https://platzeo.de"
+msgstr "https://platzeo.de"
+
+#. Description of the plugin
+#: platzeo-reservations.php
+msgid "Tischreservierung mit platzeo auf Ihrer WordPress-Website: Buchungsformular, Buchungs-Button, freie Termine und Restaurant-Info als Blöcke und Shortcodes."
+msgstr "Table reservations with platzeo on your WordPress site: booking form, booking button, free times and restaurant info as blocks and shortcodes."
+
+#. Author of the plugin
+#: platzeo-reservations.php
+msgid "platzeo"
+msgstr "platzeo"
+
+#: includes/block-strings.php:17
+msgid "Standard-Restaurant aus den Einstellungen"
+msgstr "Default restaurant from the settings"
+
+#: includes/block-strings.php:18
+msgid "platzeo ist nicht verbunden"
+msgstr "platzeo is not connected"
+
+#: includes/block-strings.php:19
+msgid "Verbinden Sie Ihr platzeo Konto in den Plugin-Einstellungen, um diesen Block zu verwenden."
+msgstr "Connect your platzeo account in the plugin settings to use this block."
+
+#: includes/block-strings.php:20
+msgid "Einstellungen öffnen"
+msgstr "Open settings"
+
+#: includes/block-strings.php:21
+#: includes/class-platzeo-shortcodes.php:134
+#: includes/class-platzeo-shortcodes.php:296
+msgid "Einstellungen"
+msgstr "Settings"
+
+#: includes/block-strings.php:22
+#: includes/class-platzeo-settings.php:298
+msgid "Restaurant"
+msgstr "Restaurant"
+
+#: includes/block-strings.php:23
+msgid "Die freien Termine gibt es nur für das verbundene Restaurant."
+msgstr "Free times are available for the connected restaurant only."
+
+#: includes/block-strings.php:24
+msgid "Angezeigte Termine"
+msgstr "Number of times shown"
+
+#: includes/block-strings.php:25
+msgid "Datum anzeigen"
+msgstr "Show date"
+
+#: includes/block-strings.php:26
+msgid "Größte Gästezahl anzeigen"
+msgstr "Show largest party size"
+
+#: includes/block-strings.php:27
+msgid "Ein Klick auf einen Termin"
+msgstr "A click on a time"
+
+#: includes/block-strings.php:28
+msgid "springt zum Buchungsformular auf dieser Seite"
+msgstr "jumps to the booking form on this page"
+
+#: includes/block-strings.php:29
+msgid "öffnet das Formular im Overlay"
+msgstr "opens the form in an overlay"
+
+#: includes/block-strings.php:30
+msgid "öffnet die platzeo Buchungsseite"
+msgstr "opens the platzeo booking page"
+
+#: includes/block-strings.php:31
+#: includes/class-platzeo-settings.php:97
+msgid "Theme"
+msgstr "Theme"
+
+#: includes/block-strings.php:32
+msgid "Wie in den Plugin-Einstellungen"
+msgstr "As in the plugin settings"
+
+#: includes/block-strings.php:33
+#: includes/class-platzeo-settings.php:396
+msgid "Hell"
+msgstr "Light"
+
+#: includes/block-strings.php:34
+#: includes/class-platzeo-settings.php:397
+msgid "Dunkel"
+msgstr "Dark"
+
+#: includes/block-strings.php:35
+#: includes/class-platzeo-settings.php:395
+#: includes/class-platzeo-settings.php:412
+msgid "Wie im platzeo Dashboard"
+msgstr "As in the platzeo dashboard"
+
+#: includes/block-strings.php:36
+msgid "Button-Beschriftung"
+msgstr "Button label"
+
+#: includes/block-strings.php:37
+#: includes/class-platzeo-shortcodes.php:388
+#: includes/class-platzeo-shortcodes.php:418
+#: includes/class-platzeo-shortcodes.php:629
+msgid "Tisch reservieren"
+msgstr "Reserve a table"
+
+#: includes/block-strings.php:38
+msgid "Stil"
+msgstr "Style"
+
+#: includes/block-strings.php:39
+msgid "Ausgefüllt"
+msgstr "Filled"
+
+#: includes/block-strings.php:40
+msgid "Umrandet"
+msgstr "Outlined"
+
+#: includes/block-strings.php:41
+msgid "Nur Text"
+msgstr "Text only"
+
+#: includes/block-strings.php:42
+msgid "Größe"
+msgstr "Size"
+
+#: includes/block-strings.php:43
+msgid "Klein"
+msgstr "Small"
+
+#: includes/block-strings.php:44
+msgid "Mittel"
+msgstr "Medium"
+
+#: includes/block-strings.php:45
+msgid "Groß"
+msgstr "Large"
+
+#: includes/block-strings.php:46
+msgid "Farbe"
+msgstr "Colour"
+
+#: includes/block-strings.php:47
+msgid "HEX-Farbe, z. B. #14422b. Leer = Farbe aus dem platzeo Dashboard."
+msgstr "Hex colour, e.g. #14422b. Empty = colour from the platzeo dashboard."
+
+#: includes/block-strings.php:48
+msgid "Formular im Overlay"
+msgstr "Form in the overlay"
+
+#: includes/block-strings.php:49
+#: includes/class-platzeo-settings.php:398
+msgid "Automatisch (wie das Gerät des Gastes)"
+msgstr "Automatic (follows the guest's device)"
+
+#: includes/block-strings.php:50
+#: includes/class-platzeo-settings.php:98
+msgid "Sprache"
+msgstr "Language"
+
+#: includes/block-strings.php:51
+msgid "Kompaktmodus"
+msgstr "Compact mode"
+
+#: includes/block-strings.php:52
+msgid "Blendet den Kopfbereich (Logo, Titel, Begrüßungstext) aus."
+msgstr "Hides the header (logo, title, welcome text)."
+
+#: includes/block-strings.php:53
+msgid "Darstellung"
+msgstr "Display"
+
+#: includes/block-strings.php:54
+msgid "iFrame (wie die platzeo Buchungsseite)"
+msgstr "iFrame (like the platzeo booking page)"
+
+#: includes/block-strings.php:55
+msgid "Nativ (direkt in der Seite, ohne iFrame)"
+msgstr "Native (in the page itself, no iFrame)"
+
+#: includes/block-strings.php:56
+msgid "Aktivitäten und Veranstaltungen gibt es nur im iFrame. Solange sie gewählt sind, wird das Formular als iFrame eingebunden."
+msgstr "Activities and events exist in the iFrame only. While they are selected, the form is embedded as an iFrame."
+
+#: includes/block-strings.php:57
+msgid "Lädt die Buchungsseite Ihres Restaurants in einem automatisch mitwachsenden iFrame. Design-Einstellungen aus dem platzeo Dashboard werden 1:1 übernommen."
+msgstr "Loads your restaurant's booking page in an iFrame that grows with its content. Design settings from the platzeo dashboard apply exactly."
+
+#: includes/block-strings.php:58
+msgid "Rendert das Formular direkt im Seiten-HTML, in der Schrift Ihrer Website. Farben, Texte und Felder kommen aus dem Dashboard; eigenes CSS und die Dashboard-Schrift nicht."
+msgstr "Renders the form in the page's own HTML, in your website's font. Colours, texts and fields come from the dashboard; custom CSS and the dashboard font do not."
+
+#: includes/block-strings.php:59
+msgid "Zusätzlich anzeigen"
+msgstr "Also show"
+
+#: includes/block-strings.php:60
+msgid "Nur die Tischreservierung"
+msgstr "Table reservation only"
+
+#: includes/block-strings.php:61
+msgid "Aktivitäten"
+msgstr "Activities"
+
+#: includes/block-strings.php:62
+msgid "Veranstaltungen"
+msgstr "Events"
+
+#: includes/block-strings.php:63
+msgid "Aktivitäten und Veranstaltungen"
+msgstr "Activities and events"
+
+#: includes/block-strings.php:64
+msgid "Zeigt unter dem Formular die buchbaren Aktivitäten und die Veranstaltungen Ihres Restaurants."
+msgstr "Shows your restaurant's bookable activities and events below the form."
+
+#: includes/block-strings.php:65
+msgid "In den Plugin-Einstellungen für alle Formulare eingeschaltet."
+msgstr "Switched on for all forms in the plugin settings."
+
+#: includes/block-strings.php:66
+msgid "Ohne Karte (seamless)"
+msgstr "No card (seamless)"
+
+#: includes/block-strings.php:67
+msgid "Kein Hintergrund und keine Karte um das Formular – fügt sich direkt in Ihr Theme ein."
+msgstr "No background and no card around the form – it blends into your theme."
+
+#: includes/block-strings.php:68
+#: includes/class-platzeo-settings.php:100
+msgid "Primärfarbe"
+msgstr "Primary colour"
+
+#: includes/block-strings.php:69
+msgid "Mindesthöhe (px)"
+msgstr "Minimum height (px)"
+
+#: includes/block-strings.php:70
+msgid "Anfangshöhe des iFrames, bis die Buchungsseite ihre tatsächliche Höhe meldet."
+msgstr "Initial height of the iFrame until the booking page reports its real height."
+
+#: includes/block-strings.php:71
+msgid "platzeo Buchungsformular"
+msgstr "platzeo booking form"
+
+#: includes/block-strings.php:72
+msgid "nativ"
+msgstr "native"
+
+#: includes/block-strings.php:73
+msgid "iFrame"
+msgstr "iFrame"
+
+#: includes/block-strings.php:74
+msgid "Das Formular erscheint auf der veröffentlichten Seite."
+msgstr "The form appears on the published page."
+
+#: includes/block-strings.php:75
+msgid "Die Restaurantdaten gibt es nur für das verbundene Restaurant."
+msgstr "Restaurant data is available for the connected restaurant only."
+
+#: includes/block-strings.php:76
+msgid "Name anzeigen"
+msgstr "Show name"
+
+#: includes/block-strings.php:77
+msgid "Adresse anzeigen"
+msgstr "Show address"
+
+#: includes/block-strings.php:78
+msgid "Telefon anzeigen"
+msgstr "Show phone"
+
+#: includes/block-strings.php:79
+msgid "Öffnungszeiten anzeigen"
+msgstr "Show opening hours"
+
+#: includes/block-strings.php:80
+msgid "Layout"
+msgstr "Layout"
+
+#: includes/block-strings.php:81
+msgid "Karte"
+msgstr "Card"
+
+#: includes/block-strings.php:82
+msgid "In einer Zeile"
+msgstr "In one line"
+
+#: includes/block-strings.php:83
+msgid "Kompakt"
+msgstr "Compact"
+
+#. translators: 1: HTTP status code 2: Error message
+#: includes/class-platzeo-api.php:107
+#, php-format
+msgid "API-Fehler %1$d: %2$s"
+msgstr "API error %1$d: %2$s"
+
+#. translators: %d: HTTP status code
+#: includes/class-platzeo-api.php:263
+#: includes/class-platzeo-auth.php:235
+#, php-format
+msgid "Ungültiger API-Schlüssel (HTTP %d)."
+msgstr "Invalid API key (HTTP %d)."
+
+#: includes/class-platzeo-auth.php:331
+#: includes/class-platzeo-settings.php:582
+#: includes/class-platzeo-settings.php:607
+#: includes/class-platzeo-settings.php:622
+msgid "Zugriff verweigert."
+msgstr "Access denied."
+
+#: includes/class-platzeo-auth.php:345
+msgid "Die Verbindung wurde nicht hergestellt: Mit dem in platzeo angemeldeten Konto ist das nicht möglich. Verbinden können Inhaberinnen, Inhaber und die Restaurantleitung."
+msgstr "Not connected: the account signed in to platzeo cannot do this. Owners and managers of the restaurant can connect."
+
+#: includes/class-platzeo-auth.php:348
+msgid "Die Verbindung wurde nicht hergestellt: Der Zugriff wurde in platzeo abgelehnt."
+msgstr "Not connected: access was declined in platzeo."
+
+#. translators: %s: OAuth error code
+#: includes/class-platzeo-auth.php:355
+#, php-format
+msgid "Die Verbindung zu platzeo ist fehlgeschlagen (%s). Bitte versuchen Sie es erneut."
+msgstr "Connecting to platzeo failed (%s). Please try again."
+
+#: includes/class-platzeo-auth.php:364
+msgid "Kein Autorisierungscode erhalten. Bitte verbinden Sie erneut."
+msgstr "No authorisation code received. Please connect again."
+
+#: includes/class-platzeo-auth.php:369
+msgid "Die Anfrage ist abgelaufen. Bitte verbinden Sie erneut."
+msgstr "The request has expired. Please connect again."
+
+#: includes/class-platzeo-auth.php:375
+msgid "Die Antwort passt nicht zur gestarteten Anfrage. Bitte verbinden Sie erneut."
+msgstr "The answer does not match the request that was started. Please connect again."
+
+#. translators: %s: error message of the HTTP request
+#: includes/class-platzeo-auth.php:401
+#, php-format
+msgid "platzeo ist nicht erreichbar (%s). Bitte versuchen Sie es später erneut."
+msgstr "platzeo cannot be reached (%s). Please try again later."
+
+#. translators: %d: HTTP status code
+#: includes/class-platzeo-auth.php:414
+#, php-format
+msgid "platzeo hat die Verbindung nicht bestätigt (HTTP %d). Bitte verbinden Sie erneut."
+msgstr "platzeo did not confirm the connection (HTTP %d). Please connect again."
+
+#: includes/class-platzeo-auth.php:511
+msgid "Verbunden. Dieses Fenster kann geschlossen werden."
+msgstr "Connected. You can close this window."
+
+#: includes/class-platzeo-auth.php:512
+msgid "Zurück zu den Einstellungen"
+msgstr "Back to the settings"
+
+#: includes/class-platzeo-auth.php:615
+#: includes/class-platzeo-auth.php:638
+msgid "Kein Refresh-Token vorhanden."
+msgstr "No refresh token stored."
+
+#: includes/class-platzeo-auth.php:626
+msgid "Die Verbindung zu platzeo wird gerade erneuert. Bitte versuchen Sie es in Kürze erneut."
+msgstr "The connection to platzeo is being renewed. Please try again in a moment."
+
+#: includes/class-platzeo-auth.php:683
+msgid "Die Verbindung zu platzeo wurde beendet. Bitte verbinden Sie erneut."
+msgstr "The connection to platzeo has ended. Please connect again."
+
+#. translators: %d: HTTP status code
+#: includes/class-platzeo-auth.php:691
+#, php-format
+msgid "Token-Erneuerung fehlgeschlagen (HTTP %d)."
+msgstr "Renewing the token failed (HTTP %d)."
+
+#. translators: %s: restaurant name
+#: includes/class-platzeo-embed.php:118
+#, php-format
+msgid "Reservierung bei %s"
+msgstr "Reservation at %s"
+
+#: includes/class-platzeo-embed.php:119
+#: includes/class-platzeo-modal.php:152
+msgid "Reservierung"
+msgstr "Reservation"
+
+#: includes/class-platzeo-embed.php:225
+msgid "Zur Online-Reservierung"
+msgstr "Reserve online"
+
+#: includes/class-platzeo-modal.php:155
+msgid "Schließen"
+msgstr "Close"
+
+#: includes/class-platzeo-settings.php:82
+msgid "Verbindung"
+msgstr "Connection"
+
+#: includes/class-platzeo-settings.php:91
+msgid "Standardeinstellungen"
+msgstr "Defaults"
+
+#: includes/class-platzeo-settings.php:96
+msgid "Standard-Restaurant"
+msgstr "Default restaurant"
+
+#: includes/class-platzeo-settings.php:99
+msgid "Kompakt-Modus"
+msgstr "Compact mode"
+
+#: includes/class-platzeo-settings.php:101
+msgid "Minimale Höhe (px)"
+msgstr "Minimum height (px)"
+
+#: includes/class-platzeo-settings.php:131
+msgid "Ein unbekannter Fehler ist aufgetreten."
+msgstr "An unknown error occurred."
+
+#: includes/class-platzeo-settings.php:132
+msgid "Netzwerkfehler. Bitte versuchen Sie es erneut."
+msgstr "Network error. Please try again."
+
+#: includes/class-platzeo-settings.php:133
+msgid "Die Adresse für die Anmeldung bei platzeo konnte nicht abgerufen werden."
+msgstr "The address for signing in to platzeo could not be fetched."
+
+#: includes/class-platzeo-settings.php:134
+msgid "Das Anmeldefenster wurde blockiert. Bitte erlauben Sie Pop-ups für diese Seite und versuchen Sie es erneut."
+msgstr "The sign-in window was blocked. Please allow pop-ups for this page and try again."
+
+#: includes/class-platzeo-settings.php:135
+#: includes/class-platzeo-settings.php:588
+msgid "Bitte geben Sie einen API-Schlüssel ein."
+msgstr "Please enter an API key."
+
+#: includes/class-platzeo-settings.php:136
+msgid "Möchten Sie die Verbindung zu platzeo wirklich trennen?"
+msgstr "Do you really want to disconnect from platzeo?"
+
+#: includes/class-platzeo-settings.php:137
+msgid "Verbindung wird hergestellt …"
+msgstr "Connecting …"
+
+#: includes/class-platzeo-settings.php:168
+msgid "Die Verbindung wurde in platzeo beendet (dort getrennt, Passwort geändert oder lange nicht genutzt). Buchungsformular und Buchungs-Button funktionieren weiter; Verfügbarkeit und Restaurant-Info werden erst nach einer neuen Verbindung wieder angezeigt."
+msgstr "The connection was ended in platzeo (disconnected there, password changed, or unused for a long time). The booking form and the booking button keep working; availability and restaurant info show again once you reconnect."
+
+#: includes/class-platzeo-settings.php:184
+msgid "Einstellungen speichern"
+msgstr "Save settings"
+
+#. translators: 1: old address (slug) of the restaurant 2: new address (slug)
+#: includes/class-platzeo-settings.php:236
+#, php-format
+msgid "Die Adresse des Restaurants in platzeo hat sich geändert („%1$s“ ist jetzt „%2$s“). Das Standard-Restaurant wurde angepasst. Blöcke und Shortcodes, in denen die alte Adresse fest eingetragen ist, ändern Sie bitte von Hand."
+msgstr "The address of the restaurant in platzeo has changed (“%1$s” is now “%2$s”). The default restaurant was updated. Please change blocks and shortcodes that name the old address by hand."
+
+#: includes/class-platzeo-settings.php:279
+msgid "Status"
+msgstr "Status"
+
+#: includes/class-platzeo-settings.php:282
+msgid "Verbunden"
+msgstr "Connected"
+
+#: includes/class-platzeo-settings.php:283
+#: includes/class-platzeo-settings.php:329
+msgid "platzeo Login"
+msgstr "platzeo login"
+
+#: includes/class-platzeo-settings.php:283
+#: includes/class-platzeo-settings.php:339
+msgid "API-Schlüssel"
+msgstr "API key"
+
+#. translators: %s: error message of the platzeo API
+#: includes/class-platzeo-settings.php:289
+#, php-format
+msgid "platzeo antwortet gerade nicht wie erwartet: %s"
+msgstr "platzeo is not answering as expected right now: %s"
+
+#: includes/class-platzeo-settings.php:301
+msgid "Eine Verbindung gilt für genau ein Restaurant. Für ein anderes Restaurant trennen Sie die Verbindung und verbinden erneut."
+msgstr "A connection is for exactly one restaurant. For another restaurant, disconnect and connect again."
+
+#: includes/class-platzeo-settings.php:306
+msgid "Tarif"
+msgstr "Plan"
+
+#: includes/class-platzeo-settings.php:314
+msgid "Trennen"
+msgstr "Disconnect"
+
+#: includes/class-platzeo-settings.php:332
+msgid "Mit platzeo verbinden"
+msgstr "Connect with platzeo"
+
+#: includes/class-platzeo-settings.php:334
+msgid "Öffnet die Anmeldung bei platzeo in einem neuen Fenster. Verbinden können Inhaberinnen, Inhaber und die Restaurantleitung."
+msgstr "Opens the platzeo sign-in in a new window. Owners and managers of the restaurant can connect."
+
+#: includes/class-platzeo-settings.php:344
+msgid "Verbinden"
+msgstr "Connect"
+
+#: includes/class-platzeo-settings.php:346
+msgid "Alternativ: ein API-Schlüssel aus dem platzeo Dashboard (Einstellungen → API-Schlüssel)."
+msgstr "Alternatively: an API key from the platzeo dashboard (Settings → API keys)."
+
+#: includes/class-platzeo-settings.php:375
+msgid "- Bitte wählen -"
+msgstr "- Please select -"
+
+#: includes/class-platzeo-settings.php:400
+msgid "Standard für alle Blöcke und Shortcodes ohne eigene Angabe."
+msgstr "Default for every block and shortcode that does not set its own."
+
+#: includes/class-platzeo-settings.php:428
+msgid "Kopfbereich (Logo, Titel, Begrüßungstext) ausblenden"
+msgstr "Hide the header (logo, title, welcome text)"
+
+#: includes/class-platzeo-settings.php:449
+msgid "Hex-Farbcode, z. B. #14422b. Leer = Farbe aus dem platzeo Dashboard."
+msgstr "Hex colour, e.g. #14422b. Empty = colour from the platzeo dashboard."
+
+#: includes/class-platzeo-settings.php:469
+msgid "Anfangshöhe des iFrames in Pixeln, bis die Buchungsseite ihre tatsächliche Höhe meldet."
+msgstr "Initial height of the iFrame in pixels until the booking page reports its real height."
+
+#: includes/class-platzeo-settings.php:597
+msgid "Erfolgreich verbunden."
+msgstr "Connected."
+
+#: includes/class-platzeo-settings.php:612
+msgid "Verbindung getrennt."
+msgstr "Disconnected."
+
+#. translators: %s: link to the plugin settings
+#: includes/class-platzeo-shortcodes.php:133
+#, php-format
+msgid "platzeo: Es ist kein Restaurant gewählt. Bitte wählen Sie in den %s ein Standard-Restaurant oder geben Sie das Attribut „restaurant“ an. (Dieser Hinweis ist nur für angemeldete Redakteure sichtbar.)"
+msgstr "platzeo: no restaurant is selected. Please choose a default restaurant in the %s or set the attribute “restaurant”. (Only signed-in editors see this note.)"
+
+#. translators: %s: link to the plugin settings
+#: includes/class-platzeo-shortcodes.php:295
+#, php-format
+msgid "platzeo ist nicht verbunden. Bitte verbinden Sie Ihr Konto in den %s. (Dieser Hinweis ist nur für angemeldete Redakteure sichtbar.)"
+msgstr "platzeo is not connected. Please connect your account in the %s. (Only signed-in editors see this note.)"
+
+#. translators: %s: error message of the platzeo API
+#: includes/class-platzeo-shortcodes.php:619
+#, php-format
+msgid "platzeo Verfügbarkeit: Die freien Termine konnten nicht geladen werden (%s). Hinweis: Eine Verbindung gilt für genau ein Restaurant. (Nur für angemeldete Redakteure sichtbar.)"
+msgstr "platzeo availability: the free times could not be loaded (%s). Note: a connection is for exactly one restaurant. (Only signed-in editors see this.)"
+
+#: includes/class-platzeo-shortcodes.php:646
+msgid "In den nächsten Tagen ist online kein Termin frei."
+msgstr "No time is free online in the next few days."
+
+#: includes/class-platzeo-shortcodes.php:659
+msgid "Nächste freie Termine"
+msgstr "Next free times"
+
+#: includes/class-platzeo-shortcodes.php:671
+msgid "Heute"
+msgstr "Today"
+
+#: includes/class-platzeo-shortcodes.php:673
+msgid "Morgen"
+msgstr "Tomorrow"
+
+#. translators: %d: largest party size bookable at that time
+#: includes/class-platzeo-shortcodes.php:694
+#, php-format
+msgid "bis %d Gast"
+msgid_plural "bis %d Gäste"
+msgstr[0] "up to %d guest"
+msgstr[1] "up to %d guests"
+
+#. translators: %s: error message of the platzeo API
+#: includes/class-platzeo-shortcodes.php:847
+#, php-format
+msgid "platzeo Restaurant-Info: Die Daten konnten nicht geladen werden (%s). Hinweis: Eine Verbindung gilt für genau ein Restaurant. (Nur für angemeldete Redakteure sichtbar.)"
+msgstr "platzeo restaurant info: the data could not be loaded (%s). Note: a connection is for exactly one restaurant. (Only signed-in editors see this.)"
+
+#: includes/class-platzeo-shortcodes.php:907
+msgid "Montag"
+msgstr "Monday"
+
+#: includes/class-platzeo-shortcodes.php:908
+msgid "Dienstag"
+msgstr "Tuesday"
+
+#: includes/class-platzeo-shortcodes.php:909
+msgid "Mittwoch"
+msgstr "Wednesday"
+
+#: includes/class-platzeo-shortcodes.php:910
+msgid "Donnerstag"
+msgstr "Thursday"
+
+#: includes/class-platzeo-shortcodes.php:911
+msgid "Freitag"
+msgstr "Friday"
+
+#: includes/class-platzeo-shortcodes.php:912
+msgid "Samstag"
+msgstr "Saturday"
+
+#: includes/class-platzeo-shortcodes.php:913
+msgid "Sonntag"
+msgstr "Sunday"
+
+#: includes/class-platzeo-shortcodes.php:921
+msgid "Öffnungszeiten"
+msgstr "Opening hours"
+
+#: includes/class-platzeo-shortcodes.php:929
+msgid "Geschlossen"
+msgstr "Closed"
+
+#: blocks/availability/block.json
+msgctxt "block title"
+msgid "platzeo Verfügbarkeit"
+msgstr "platzeo availability"
+
+#: blocks/availability/block.json
+msgctxt "block description"
+msgid "Zeigt die nächsten freien Termine Ihres Restaurants."
+msgstr "Shows your restaurant's next free times."
+
+#: blocks/booking-button/block.json
+msgctxt "block title"
+msgid "platzeo Buchungs-Button"
+msgstr "platzeo booking button"
+
+#: blocks/booking-button/block.json
+msgctxt "block description"
+msgid "Ein Button, der das Reservierungsformular in einem Overlay öffnet."
+msgstr "A button that opens the reservation form in an overlay."
+
+#: blocks/booking-form/block.json
+msgctxt "block title"
+msgid "platzeo Buchungsformular"
+msgstr "platzeo booking form"
+
+#: blocks/booking-form/block.json
+msgctxt "block description"
+msgid "Bettet das Reservierungsformular Ihres Restaurants ein."
+msgstr "Embeds your restaurant's reservation form."
+
+#: blocks/restaurant-info/block.json
+msgctxt "block title"
+msgid "platzeo Restaurant-Info"
+msgstr "platzeo restaurant info"
+
+#: blocks/restaurant-info/block.json
+msgctxt "block description"
+msgid "Zeigt Name, Adresse, Öffnungszeiten und Telefonnummer Ihres Restaurants."
+msgstr "Shows your restaurant's name, address, opening hours and phone number."

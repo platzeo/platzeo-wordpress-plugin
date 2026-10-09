@@ -1,0 +1,1452 @@
+/**
+ * platzeo Booking Widget - Native Styles (mode="native")
+ *
+ * Mirrors the platzeo booking page design system so the widget looks like
+ * the hosted page when rendered directly in a WordPress page.
+ *
+ * Design tokens (`--pz-*`) live on `.platzeo-widget` and are overridden
+ * inline by js/platzeo-booking.js from the restaurant settings:
+ *   --pz-primary / -container / -hover / --pz-on-primary  (primaryColor)
+ *   --pz-font, --pz-font-display                          (fontFamily)
+ *   --pz-radius, --pz-radius-lg, --pz-radius-xl           (cornerRadius)
+ *   .platzeo-widget--dark / --auto                        (themeMode)
+ *   .platzeo-widget--btn-outlined / --btn-soft            (buttonStyle)
+ *
+ * @package platzeo_Reservations
+ * @since   1.1.0
+ */
+
+/* ── Design tokens (light) ── */
+.platzeo-widget {
+  --pz-primary: #14422b;
+  --pz-primary-container: #4f7a61;
+  --pz-primary-hover: #103522;
+  --pz-on-primary: #ffffff;
+  /* The primary colour as text or line on the surface. The script sets
+     -light / -dark to a shade with enough contrast on each palette. */
+  --pz-primary-text: var(--pz-primary-text-light, var(--pz-primary));
+
+  --pz-surface: #ffffff;
+  --pz-surface-dim: #f5f7f8;
+  --pz-surface-container-lowest: #ffffff;
+  --pz-surface-container-low: #f5f7f8;
+  --pz-surface-container: #eef1f2;
+  --pz-surface-container-high: #e7eaeb;
+  --pz-surface-container-highest: #e1e4e5;
+
+  --pz-on-surface: #1a1a1a;
+  --pz-on-surface-variant: rgba(26, 26, 26, 0.7);
+  --pz-outline: #73797d;
+  --pz-outline-variant: #c2c7cb;
+
+  --pz-error: #ba1a1a;
+  --pz-error-container: #ffdad6;
+
+  --pz-hero-text: #ffffff;
+  --pz-hero-text-muted: rgba(255, 255, 255, 0.75);
+  --pz-hero-text-faint: rgba(255, 255, 255, 0.6);
+  --pz-hero-glass: rgba(255, 255, 255, 0.15);
+
+  --pz-font:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --pz-font-sans: var(--pz-font);
+  --pz-font-display: "Manrope", var(--pz-font);
+
+  --pz-radius: 8px;
+  --pz-radius-lg: 10px;
+  --pz-radius-xl: 12px;
+
+  --pz-shadow: 0 12px 32px rgba(25, 28, 30, 0.06);
+  --pz-gradient: linear-gradient(
+    135deg,
+    var(--pz-primary),
+    var(--pz-primary-container)
+  );
+
+  width: 100%;
+  container-type: inline-size;
+}
+
+/* ── Dark palette (themeMode "dark", or "auto" + OS dark) ── */
+.platzeo-widget--dark {
+  --pz-primary-text: var(--pz-primary-text-dark, var(--pz-primary));
+  --pz-surface: #121517;
+  --pz-surface-dim: #0e1012;
+  --pz-surface-container-lowest: #0e1012;
+  --pz-surface-container-low: #191c1e;
+  --pz-surface-container: #1e2528;
+  --pz-surface-container-high: #282e32;
+  --pz-surface-container-highest: #333a3f;
+  --pz-on-surface: #e0e3e5;
+  --pz-on-surface-variant: #bec3c8;
+  --pz-outline: #8c9196;
+  --pz-outline-variant: #3f484f;
+  --pz-error: #ffb4ab;
+  --pz-error-container: #93000a;
+  --pz-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  .platzeo-widget--auto {
+    --pz-primary-text: var(--pz-primary-text-dark, var(--pz-primary));
+    --pz-surface: #121517;
+    --pz-surface-dim: #0e1012;
+    --pz-surface-container-lowest: #0e1012;
+    --pz-surface-container-low: #191c1e;
+    --pz-surface-container: #1e2528;
+    --pz-surface-container-high: #282e32;
+    --pz-surface-container-highest: #333a3f;
+    --pz-on-surface: #e0e3e5;
+    --pz-on-surface-variant: #bec3c8;
+    --pz-outline: #8c9196;
+    --pz-outline-variant: #3f484f;
+    --pz-error: #ffb4ab;
+    --pz-error-container: #93000a;
+    --pz-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* ── Base reset (scoped) ── */
+.platzeo-widget {
+  font-family: var(--pz-font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--pz-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+}
+
+.platzeo-widget *,
+.platzeo-widget *::before,
+.platzeo-widget *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Neutralise common theme styling on form controls. :where() keeps this at
+   the weight of one class, so the component rules below (two classes) win;
+   as `.platzeo-widget button` it outranked them and painted every button
+   text in the inherited colour (dark text on the primary colour). */
+.platzeo-widget :where(button, input, select, textarea) {
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  margin: 0;
+  background-image: none;
+  text-decoration: none;
+  -webkit-appearance: none;
+  appearance: none;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  text-shadow: none;
+  box-shadow: none;
+  color: inherit;
+}
+
+.platzeo-widget :where(button) {
+  border-radius: var(--pz-radius);
+}
+
+.platzeo-widget :where(h2, p, a, label, span, div) {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* ── Shell / hero / card layout ── */
+.platzeo-widget .pz-shell {
+  background: var(--pz-surface);
+  color: var(--pz-on-surface);
+  overflow: hidden;
+}
+
+.platzeo-widget .pz-shell--seamless {
+  background: transparent;
+}
+
+.platzeo-widget .pz-body {
+  padding: 24px;
+}
+
+.platzeo-widget .pz-hero + .pz-body {
+  padding: 40px 24px;
+}
+
+.platzeo-widget .pz-shell--seamless .pz-body {
+  padding: 0;
+}
+
+.platzeo-widget .pz-shell--seamless .pz-hero + .pz-body {
+  padding: 24px 0 0;
+}
+
+.platzeo-widget .pz-card {
+  background: var(--pz-surface-container-lowest);
+  border-radius: var(--pz-radius-xl);
+  padding: 32px;
+  box-shadow: var(--pz-shadow);
+  max-width: 576px;
+  margin: 0 auto;
+}
+
+.platzeo-widget .pz-shell--seamless .pz-card {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.platzeo-widget .pz-heading {
+  font-family: var(--pz-font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--pz-on-surface);
+  margin: 0 0 24px;
+}
+
+/* ── Hero (admin "heroStyle": gradient | fullwidth | compact | sidebyside) ── */
+.platzeo-widget .pz-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--pz-gradient);
+  color: var(--pz-hero-text);
+}
+
+.platzeo-widget .pz-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.platzeo-widget .pz-hero-bg--pattern {
+  opacity: 0.1;
+  background-image:
+    radial-gradient(circle at 20% 50%, #ffffff 1px, transparent 1px),
+    radial-gradient(circle at 80% 20%, #ffffff 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.platzeo-widget .pz-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.platzeo-widget .pz-hero-body {
+  position: relative;
+  padding: 40px 24px;
+}
+
+.platzeo-widget .pz-hero--fullwidth .pz-hero-body {
+  padding: 64px 24px;
+}
+
+.platzeo-widget .pz-hero--compact .pz-hero-body {
+  padding: 20px 24px;
+}
+
+.platzeo-widget .pz-hero-content {
+  position: relative;
+  max-width: 576px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.platzeo-widget .pz-hero-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.platzeo-widget .pz-hero-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--pz-radius-lg);
+  background: var(--pz-hero-glass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.platzeo-widget .pz-hero-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  max-width: none;
+}
+
+.platzeo-widget .pz-hero-logo svg {
+  width: 20px;
+  height: 20px;
+  color: var(--pz-hero-text);
+}
+
+.platzeo-widget .pz-hero-title {
+  font-family: var(--pz-font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--pz-hero-text);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.platzeo-widget .pz-hero-text {
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 384px;
+  margin: 0 auto 8px;
+  color: var(--pz-hero-text-muted);
+}
+
+.platzeo-widget .pz-hero-address {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--pz-hero-text-faint);
+}
+
+.platzeo-widget .pz-hero-pin {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.platzeo-widget .pz-hero-pin svg {
+  width: 12px;
+  height: 12px;
+}
+
+.platzeo-widget .pz-hero--sidebyside {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.platzeo-widget .pz-hero-side-img {
+  min-height: 200px;
+  background-size: cover;
+  background-position: center;
+}
+
+.platzeo-widget .pz-hero-side-body {
+  display: flex;
+  align-items: center;
+  padding: 40px 24px;
+}
+
+.platzeo-widget .pz-hero-side-body .pz-hero-content {
+  width: 100%;
+}
+
+/* "fullwidth": logo above a large title, as on the hosted page. */
+.platzeo-widget .pz-hero--fullwidth.pz-hero--has-image {
+  display: flex;
+  align-items: center;
+  min-height: 320px;
+}
+
+.platzeo-widget .pz-hero--fullwidth .pz-hero-body {
+  width: 100%;
+}
+
+.platzeo-widget .pz-hero--fullwidth .pz-hero-content {
+  max-width: 768px;
+}
+
+.platzeo-widget .pz-hero--fullwidth .pz-hero-title-row {
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.platzeo-widget .pz-hero--fullwidth .pz-hero-logo {
+  width: 56px;
+  height: 56px;
+}
+
+.platzeo-widget .pz-hero--fullwidth .pz-hero-logo svg {
+  width: 28px;
+  height: 28px;
+}
+
+.platzeo-widget .pz-hero--fullwidth .pz-hero-title {
+  font-size: 30px;
+}
+
+.platzeo-widget .pz-hero--fullwidth .pz-hero-text {
+  font-size: 16px;
+  max-width: 512px;
+  margin-bottom: 12px;
+}
+
+/* "compact": one line, logo and title on the left. */
+.platzeo-widget .pz-hero--compact .pz-hero-content {
+  text-align: left;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+}
+
+.platzeo-widget .pz-hero--compact .pz-hero-title-row {
+  justify-content: flex-start;
+  margin-bottom: 0;
+  min-width: 0;
+}
+
+.platzeo-widget .pz-hero--compact .pz-hero-logo {
+  width: 32px;
+  height: 32px;
+}
+
+.platzeo-widget .pz-hero--compact .pz-hero-title {
+  font-size: 18px;
+}
+
+.platzeo-widget .pz-hero--compact .pz-hero-text {
+  font-size: 12px;
+  margin: 0;
+  max-width: none;
+  flex: 1 1 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.platzeo-widget .pz-hero--compact .pz-hero-address {
+  display: none;
+}
+
+@container (min-width: 640px) {
+  .platzeo-widget .pz-hero-title {
+    font-size: 30px;
+  }
+  .platzeo-widget .pz-hero--fullwidth.pz-hero--has-image {
+    min-height: 420px;
+  }
+  .platzeo-widget .pz-hero--fullwidth .pz-hero-body {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+  .platzeo-widget .pz-hero--fullwidth .pz-hero-title {
+    font-size: 48px;
+  }
+  .platzeo-widget .pz-hero--fullwidth .pz-hero-text {
+    font-size: 18px;
+  }
+  .platzeo-widget .pz-hero--compact .pz-hero-title {
+    font-size: 18px;
+  }
+  .platzeo-widget .pz-hero--sidebyside {
+    grid-template-columns: 1fr 1fr;
+  }
+  .platzeo-widget .pz-hero-side-img {
+    min-height: 320px;
+  }
+}
+
+/* ── Step indicator ── */
+.platzeo-widget .pz-steps {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  margin-bottom: 32px;
+}
+
+.platzeo-widget .pz-step {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+}
+
+.platzeo-widget .pz-step:last-child {
+  flex: 0 1 auto;
+}
+
+.platzeo-widget .pz-step-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.platzeo-widget .pz-step-dot svg {
+  width: 16px;
+  height: 16px;
+}
+
+.platzeo-widget .pz-step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  transition:
+    background 0.2s,
+    color 0.2s;
+  border: none;
+}
+
+.platzeo-widget .pz-step-dot--active {
+  background: var(--pz-gradient);
+  color: var(--pz-on-primary);
+}
+
+.platzeo-widget .pz-step-dot--past {
+  background: color-mix(in srgb, var(--pz-primary-text) 10%, transparent);
+  color: var(--pz-primary-text);
+}
+
+.platzeo-widget .pz-step-dot--future {
+  background: var(--pz-surface-container);
+  color: var(--pz-on-surface-variant);
+}
+
+.platzeo-widget .pz-step-label {
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.platzeo-widget .pz-step-label--active {
+  color: var(--pz-primary-text);
+  font-weight: 500;
+}
+
+.platzeo-widget .pz-step-label--inactive {
+  color: var(--pz-on-surface-variant);
+}
+
+.platzeo-widget .pz-step-line {
+  flex: 1;
+  height: 1px;
+  background: var(--pz-surface-container-high);
+  min-width: 12px;
+  margin: 14px 8px 0;
+}
+
+/* ── Section label ── */
+.platzeo-widget .pz-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pz-on-surface-variant);
+  margin-bottom: 12px;
+}
+
+/* ── Party size: buttons ── */
+.platzeo-widget .pz-party-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.platzeo-widget .pz-party-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--pz-radius);
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  font-family: var(--pz-font-sans);
+}
+
+.platzeo-widget .pz-party-btn--inactive {
+  background: var(--pz-surface-container);
+  color: var(--pz-on-surface);
+}
+
+.platzeo-widget .pz-party-btn--inactive:hover {
+  background: var(--pz-surface-container-high);
+}
+
+.platzeo-widget .pz-party-btn--active {
+  background: var(--pz-gradient);
+  color: var(--pz-on-primary);
+}
+
+/* ── Party size: stepper ── */
+.platzeo-widget .pz-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--pz-surface-container);
+  border-radius: var(--pz-radius);
+  padding: 6px 12px;
+}
+
+.platzeo-widget .pz-stepper-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--pz-radius);
+  border: none;
+  background: transparent;
+  color: var(--pz-primary-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.platzeo-widget .pz-stepper-btn:hover:not(:disabled) {
+  background: var(--pz-surface-container-high);
+}
+
+.platzeo-widget .pz-stepper-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.platzeo-widget .pz-stepper-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.platzeo-widget .pz-stepper-value {
+  min-width: 32px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pz-on-surface);
+}
+
+/* ── Calendar ── */
+.platzeo-widget .pz-calendar {
+  background: var(--pz-surface-container-low);
+  border-radius: var(--pz-radius-lg);
+  padding: 16px;
+  transition: opacity 0.15s;
+}
+
+.platzeo-widget .pz-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.platzeo-widget .pz-cal-title {
+  font-family: var(--pz-font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pz-on-surface);
+}
+
+.platzeo-widget .pz-cal-nav {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--pz-radius);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pz-on-surface-variant);
+  transition: background 0.15s;
+}
+
+.platzeo-widget .pz-cal-nav:hover {
+  background: var(--pz-surface-container);
+}
+
+.platzeo-widget .pz-cal-nav:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.platzeo-widget .pz-calendar--busy {
+  opacity: 0.6;
+}
+
+.platzeo-widget .pz-cal-empty {
+  font-size: 14px;
+  color: var(--pz-on-surface-variant);
+  text-align: center;
+  margin-top: 16px;
+}
+
+.platzeo-widget .pz-cal-nav svg {
+  width: 16px;
+  height: 16px;
+}
+
+.platzeo-widget .pz-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.platzeo-widget .pz-cal-day-name {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pz-outline);
+  padding: 4px 0;
+}
+
+.platzeo-widget .pz-cal-day {
+  aspect-ratio: 1;
+  width: 100%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  border-radius: var(--pz-radius);
+  border: none;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  font-family: var(--pz-font-sans);
+  background: transparent;
+  color: var(--pz-on-surface);
+}
+
+.platzeo-widget .pz-cal-day--available {
+  background: color-mix(in srgb, var(--pz-primary-text) 10%, transparent);
+  color: var(--pz-primary-text);
+  font-weight: 500;
+}
+
+.platzeo-widget .pz-cal-day--available:hover {
+  background: color-mix(in srgb, var(--pz-primary-text) 20%, transparent);
+}
+
+.platzeo-widget .pz-cal-day--disabled {
+  color: var(--pz-outline);
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.platzeo-widget .pz-cal-day--empty {
+  visibility: hidden;
+}
+
+.platzeo-widget .pz-cal-day--selected,
+.platzeo-widget .pz-cal-day--selected:hover {
+  background: var(--pz-gradient);
+  color: var(--pz-on-primary);
+  font-weight: 600;
+}
+
+/* A chosen day, time or party size also carries a ring, so it is told apart
+   in every button style and not by colour alone. */
+.platzeo-widget .pz-cal-day--selected,
+.platzeo-widget .pz-slot-btn--active,
+.platzeo-widget .pz-party-btn--active {
+  box-shadow:
+    0 0 0 2px var(--pz-surface-container-lowest),
+    0 0 0 4px var(--pz-primary-text);
+  font-weight: 600;
+}
+
+/* ── Time slots (buttons / list) ── */
+.platzeo-widget .pz-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.platzeo-widget .pz-slots--list {
+  flex-direction: column;
+}
+
+.platzeo-widget .pz-slot-btn {
+  padding: 0 12px;
+  height: 40px;
+  border-radius: var(--pz-radius);
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  font-family: var(--pz-font-sans);
+}
+
+.platzeo-widget .pz-slot-btn--list {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+
+.platzeo-widget .pz-slot-btn--inactive {
+  background: var(--pz-surface-container);
+  color: var(--pz-on-surface);
+}
+
+.platzeo-widget .pz-slot-btn--inactive:hover {
+  background: var(--pz-surface-container-high);
+}
+
+.platzeo-widget .pz-slot-btn--active {
+  background: var(--pz-gradient);
+  color: var(--pz-on-primary);
+}
+
+/* ── Buttons ── */
+.platzeo-widget .pz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--pz-font-sans);
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition:
+    opacity 0.15s,
+    background 0.15s,
+    filter 0.15s;
+  border-radius: var(--pz-radius);
+  text-decoration: none;
+}
+
+.platzeo-widget .pz-btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.platzeo-widget .pz-btn--primary {
+  background: var(--pz-gradient);
+  color: var(--pz-on-primary);
+  min-height: 48px;
+  padding: 8px 16px;
+  font-size: 16px;
+}
+
+.platzeo-widget .pz-btn--primary:hover {
+  filter: brightness(0.95);
+}
+
+.platzeo-widget .pz-btn--secondary {
+  background: var(--pz-surface-container-high);
+  color: var(--pz-on-surface);
+  min-height: 48px;
+  padding: 8px 16px;
+  font-size: 16px;
+}
+
+.platzeo-widget .pz-btn--secondary:hover {
+  background: var(--pz-surface-container-highest);
+}
+
+.platzeo-widget .pz-btn--tertiary {
+  background: transparent;
+  color: var(--pz-primary-text);
+  height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.platzeo-widget .pz-btn--tertiary:hover {
+  background: var(--pz-surface-container-low);
+}
+
+.platzeo-widget .pz-btn--full {
+  width: 100%;
+}
+
+/* ── Button style variants (admin "buttonStyle") ──
+   Applied to every element the hosted page paints with .gradient-primary. */
+.platzeo-widget.platzeo-widget--btn-outlined .pz-btn--primary,
+.platzeo-widget.platzeo-widget--btn-outlined .pz-party-btn--active,
+.platzeo-widget.platzeo-widget--btn-outlined .pz-slot-btn--active,
+.platzeo-widget.platzeo-widget--btn-outlined .pz-cal-day--selected,
+.platzeo-widget.platzeo-widget--btn-outlined .pz-step-dot--active,
+.platzeo-widget.platzeo-widget--btn-outlined .pz-done-icon {
+  background: transparent;
+  color: var(--pz-primary-text);
+  border: 1px solid var(--pz-primary-text);
+}
+
+.platzeo-widget.platzeo-widget--btn-soft .pz-btn--primary,
+.platzeo-widget.platzeo-widget--btn-soft .pz-party-btn--active,
+.platzeo-widget.platzeo-widget--btn-soft .pz-slot-btn--active,
+.platzeo-widget.platzeo-widget--btn-soft .pz-cal-day--selected,
+.platzeo-widget.platzeo-widget--btn-soft .pz-step-dot--active,
+.platzeo-widget.platzeo-widget--btn-soft .pz-done-icon {
+  background: color-mix(in srgb, var(--pz-primary-text) 15%, transparent);
+  color: var(--pz-primary-text);
+}
+
+.platzeo-widget.platzeo-widget--btn-outlined .pz-done-icon svg,
+.platzeo-widget.platzeo-widget--btn-soft .pz-done-icon svg {
+  color: var(--pz-primary-text);
+}
+
+.platzeo-widget.platzeo-widget--btn-outlined .pz-btn--primary:hover,
+.platzeo-widget.platzeo-widget--btn-soft .pz-btn--primary:hover {
+  filter: none;
+  background: color-mix(in srgb, var(--pz-primary-text) 22%, transparent);
+}
+
+.platzeo-widget.platzeo-widget--btn-outlined .pz-loading--inline .pz-spinner,
+.platzeo-widget.platzeo-widget--btn-soft .pz-loading--inline .pz-spinner {
+  border-color: color-mix(in srgb, var(--pz-primary-text) 30%, transparent);
+  border-top-color: var(--pz-primary-text);
+}
+
+/* ── Form inputs ── */
+.platzeo-widget .pz-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.platzeo-widget .pz-field label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pz-on-surface-variant);
+  /* The text is the restaurant's: it may be one long word. */
+  overflow-wrap: anywhere;
+}
+
+.platzeo-widget .pz-input,
+.platzeo-widget .pz-select,
+.platzeo-widget .pz-textarea {
+  width: 100%;
+  padding: 8px 0;
+  font-size: 14px;
+  font-family: var(--pz-font-sans);
+  color: var(--pz-on-surface);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--pz-outline);
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.15s;
+  min-height: 0;
+  height: auto;
+}
+
+.platzeo-widget .pz-input:focus,
+.platzeo-widget .pz-select:focus,
+.platzeo-widget .pz-textarea:focus {
+  border-bottom: 1.5px solid var(--pz-primary-text);
+  box-shadow: none;
+}
+
+.platzeo-widget .pz-input::placeholder,
+.platzeo-widget .pz-textarea::placeholder {
+  color: var(--pz-outline);
+  opacity: 1;
+}
+
+.platzeo-widget .pz-select {
+  cursor: pointer;
+  padding-right: 24px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2373797d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+  background-size: 14px 14px;
+}
+
+.platzeo-widget .pz-select option {
+  color: #1a1a1a;
+  background: #ffffff;
+}
+
+.platzeo-widget .pz-textarea {
+  resize: none;
+}
+
+.platzeo-widget .pz-input--error {
+  border-bottom-color: var(--pz-error);
+  background: color-mix(in srgb, var(--pz-error-container) 20%, transparent);
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.platzeo-widget .pz-error-text {
+  font-size: 12px;
+  color: var(--pz-error);
+  margin-top: 2px;
+}
+
+.platzeo-widget .pz-optins {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.platzeo-widget .pz-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+  color: var(--pz-on-surface);
+}
+
+.platzeo-widget .pz-checkbox input[type="checkbox"] {
+  -webkit-appearance: checkbox;
+  appearance: checkbox;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--pz-primary-text);
+}
+
+.platzeo-widget .pz-link {
+  color: var(--pz-primary-text);
+  text-decoration: underline;
+}
+
+/* ── Grid helpers ── */
+.platzeo-widget .pz-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.platzeo-widget .pz-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.platzeo-widget .pz-row {
+  display: flex;
+  gap: 12px;
+}
+
+.platzeo-widget .pz-row > * {
+  flex: 1;
+}
+
+/* "Zurück" takes what it needs, the primary button the rest (as hosted). */
+.platzeo-widget .pz-row--actions > .pz-btn--secondary {
+  flex: 0 0 auto;
+}
+
+.platzeo-widget .pz-row--actions {
+  padding-top: 8px;
+}
+
+/* ── Summary card ── */
+.platzeo-widget .pz-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--pz-surface-container-low);
+  border-radius: var(--pz-radius-lg);
+  font-size: 14px;
+}
+
+.platzeo-widget .pz-summary-bar span {
+  color: var(--pz-on-surface);
+}
+
+.platzeo-widget .pz-summary-bar button {
+  font-size: 12px;
+  color: var(--pz-primary-text);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  margin-left: 12px;
+  flex-shrink: 0;
+  font-family: var(--pz-font-sans);
+}
+
+.platzeo-widget .pz-summary-bar button:hover {
+  text-decoration: underline;
+}
+
+.platzeo-widget .pz-summary-card {
+  background: var(--pz-surface-container-low);
+  border-radius: var(--pz-radius-lg);
+  padding: 20px;
+}
+
+.platzeo-widget .pz-summary-card--done {
+  margin-top: 12px;
+  width: 100%;
+  max-width: 320px;
+  padding: 16px 24px;
+}
+
+.platzeo-widget .pz-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  padding: 6px 0;
+}
+
+.platzeo-widget .pz-summary-row:first-child {
+  padding-top: 0;
+}
+
+.platzeo-widget .pz-summary-row:last-child {
+  padding-bottom: 0;
+}
+
+.platzeo-widget .pz-summary-label {
+  color: var(--pz-on-surface-variant);
+  /* A label takes the width of its text, up to 45 % of the row, and does not
+     shrink for the value: "Name", "E-Mail" and "Wünsche" stay whole
+     (`anywhere` let the row squeeze them to a few letters per line). A label
+     longer than its share wraps at words; a single word longer than that is
+     hyphenated where the browser can, and broken as a last resort. */
+  flex: 0 0 auto;
+  max-width: 45%;
+  overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+.platzeo-widget .pz-summary-value {
+  color: var(--pz-on-surface);
+  font-weight: 500;
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── Notes link ── */
+.platzeo-widget .pz-notes-link {
+  font-size: 12px;
+  color: var(--pz-primary-text);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  font-family: var(--pz-font-sans);
+  align-self: flex-start;
+}
+
+.platzeo-widget .pz-notes-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Done state ── */
+.platzeo-widget .pz-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 0;
+  gap: 16px;
+  text-align: center;
+}
+
+.platzeo-widget .pz-done-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--pz-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.platzeo-widget .pz-done-icon svg {
+  width: 32px;
+  height: 32px;
+  color: var(--pz-on-primary);
+}
+
+.platzeo-widget .pz-done h2 {
+  font-family: var(--pz-font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--pz-on-surface);
+  margin: 0;
+}
+
+.platzeo-widget .pz-done p {
+  color: var(--pz-on-surface-variant);
+  font-size: 14px;
+  max-width: 320px;
+  margin: 0;
+}
+
+.platzeo-widget .pz-done p strong {
+  color: var(--pz-on-surface);
+  font-weight: 600;
+}
+
+/* ── Loading & empty ── */
+.platzeo-widget .pz-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0;
+}
+
+.platzeo-widget .pz-loading--inline {
+  padding: 0;
+  gap: 8px;
+}
+
+.platzeo-widget .pz-loading--inline .pz-spinner {
+  border-color: color-mix(in srgb, var(--pz-on-primary) 40%, transparent);
+  border-top-color: var(--pz-on-primary);
+}
+
+.platzeo-widget .pz-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--pz-outline-variant);
+  border-top-color: var(--pz-primary-text);
+  border-radius: 50%;
+  animation: pz-spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pz-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.platzeo-widget .pz-loading span {
+  font-size: 14px;
+  color: var(--pz-on-surface-variant);
+}
+
+.platzeo-widget .pz-loading--inline span {
+  color: inherit;
+}
+
+.platzeo-widget .pz-empty {
+  background: var(--pz-surface-container-low);
+  border-radius: var(--pz-radius-lg);
+  padding: 24px;
+  text-align: center;
+}
+
+.platzeo-widget .pz-empty p {
+  font-size: 14px;
+  color: var(--pz-on-surface-variant);
+  margin: 0 0 4px 0;
+}
+
+.platzeo-widget .pz-empty .pz-empty-hint {
+  font-size: 12px;
+  color: var(--pz-outline);
+}
+
+.platzeo-widget .pz-error-msg {
+  font-size: 14px;
+  color: var(--pz-error);
+  padding: 8px 0;
+}
+
+/* ── Footer ── */
+.platzeo-widget .pz-footer {
+  font-size: 12px;
+  color: var(--pz-on-surface-variant);
+  text-align: center;
+  margin-top: 24px;
+}
+
+/* ── Inactive state ── */
+.platzeo-widget .pz-inactive {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 0;
+}
+
+.platzeo-widget .pz-inactive-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--pz-surface-container-high);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.platzeo-widget .pz-inactive-icon svg {
+  width: 32px;
+  height: 32px;
+  color: var(--pz-on-surface-variant);
+}
+
+.platzeo-widget .pz-inactive h2 {
+  font-family: var(--pz-font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--pz-on-surface);
+  margin: 0 0 8px 0;
+}
+
+.platzeo-widget .pz-inactive p {
+  font-size: 14px;
+  color: var(--pz-on-surface-variant);
+  margin: 0;
+  max-width: 384px;
+}
+
+.platzeo-widget .pz-inactive-phone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--pz-on-surface-variant);
+  margin-top: 16px;
+}
+
+.platzeo-widget .pz-inactive-phone-icon {
+  display: inline-flex;
+}
+
+.platzeo-widget .pz-inactive-phone-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Narrow containers ── */
+@container (max-width: 420px) {
+  .platzeo-widget .pz-body,
+  .platzeo-widget .pz-hero + .pz-body {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .platzeo-widget .pz-card {
+    padding: 20px;
+  }
+  .platzeo-widget .pz-calendar {
+    padding: 8px;
+  }
+  .platzeo-widget .pz-step-label {
+    font-size: 11px;
+  }
+}
+
+/* A column of a website under 320 px names only the step the guest is on. */
+@container (max-width: 319px) {
+  .platzeo-widget .pz-card {
+    padding: 12px;
+  }
+  .platzeo-widget .pz-step-label--inactive {
+    display: none;
+  }
+  .platzeo-widget .pz-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Request notice, mail line, legal footer ── */
+.platzeo-widget .pz-notice {
+  font-size: 14px;
+  color: var(--pz-on-surface-variant);
+  margin-top: 12px;
+}
+
+.platzeo-widget .pz-stack > .pz-notice {
+  margin-top: 0;
+}
+
+.platzeo-widget .pz-done .pz-done-mail {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.platzeo-widget .pz-legal {
+  max-width: 576px;
+  margin: 24px auto 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--pz-on-surface-variant);
+}
+
+.platzeo-widget .pz-legal a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.platzeo-widget .pz-legal a:hover {
+  text-decoration: underline;
+  color: var(--pz-on-surface);
+}
+
+.platzeo-widget .pz-legal-powered {
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.platzeo-widget .pz-inactive .pz-link,
+.platzeo-widget .pz-inactive strong {
+  color: var(--pz-on-surface);
+  font-weight: 500;
+}
+
+/* ── Accessibility ── */
+.platzeo-widget .pz-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.platzeo-widget button:focus-visible,
+.platzeo-widget a:focus-visible,
+.platzeo-widget .pz-checkbox input:focus-visible {
+  outline: 2px solid var(--pz-primary-text);
+  outline-offset: 2px;
+}
+
+.platzeo-widget .pz-heading:focus,
+.platzeo-widget .pz-done h2:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .platzeo-widget *,
+  .platzeo-widget *::before,
+  .platzeo-widget *::after {
+    transition: none !important;
+  }
+}

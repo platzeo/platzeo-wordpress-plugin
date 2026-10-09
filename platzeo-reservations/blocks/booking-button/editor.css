@@ -1,0 +1,4 @@
+/* The editor shows the server-rendered block, which brings its own CSS. */
+.wp-block-platzeo-booking-button .components-disabled {
+	min-height: 24px;
+}
