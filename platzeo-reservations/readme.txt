@@ -4,7 +4,7 @@ Tags: restaurant, reservation, booking, table, gastronomy
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,9 @@ Beim Löschen über die Plugin-Verwaltung entfernt das Plugin seine Einstellunge
 
 == Changelog ==
 
+= 1.3.2 =
+* Unter dem Formular steht statt der Textzeile „Powered by platzeo“ jetzt das platzeo-Abzeichen. Es nimmt die Textfarbe des Formulars an und passt so zum hellen und zum dunklen Theme.
+
 = 1.3.1 =
 * Formular ohne Karte (`seamless`) im iFrame: Ohne festes Theme richtet es sich jetzt nach dem Hintergrund Ihrer Seite. Auf einer dunklen Seite war ein helles Formular bisher nicht lesbar.
 * `platzeo:booking-confirmed` nennt auch im iFrame und im Overlay den Status der Buchung (`detail.status`: `confirmed`, `pending`, `unverified`). Das native Formular meldet eine Buchung, deren E-Mail-Adresse noch bestätigt werden muss, jetzt ebenfalls als `unverified` (bisher `pending`).
@@ -231,6 +234,9 @@ Beim Löschen über die Plugin-Verwaltung entfernt das Plugin seine Einstellunge
 * Deutsch und Englisch
 
 == Upgrade Notice ==
+
+= 1.3.2 =
+Das platzeo-Abzeichen ersetzt die Textzeile unter dem Formular. Einstellungen und Verbindungen bleiben erhalten.
 
 = 1.3.1 =
 Kleinere Korrekturen. Theme, Sprache und Kompakt-Modus aus den Plugin-Einstellungen gelten jetzt auch für Blöcke. Bestehende Verbindungen bleiben erhalten.

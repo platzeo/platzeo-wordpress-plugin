@@ -1292,9 +1292,15 @@
       });
       wrap.appendChild(row);
     }
+    // The badge is drawn by CSS (a mask in the text colour, so it follows the
+    // theme); the text stays in the link for screen readers.
     var powered = el("p", { className: "pz-legal-powered" });
     powered.appendChild(
-      el("a", { href: "https://platzeo.de", target: "_blank", rel: "noopener noreferrer" }, t.poweredBy),
+      el(
+        "a",
+        { className: "pz-powered-badge", href: "https://platzeo.de", target: "_blank", rel: "noopener noreferrer" },
+        el("span", { className: "pz-sr-only" }, t.poweredBy),
+      ),
     );
     wrap.appendChild(powered);
     return wrap;

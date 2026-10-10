@@ -3,7 +3,7 @@
  * Plugin Name: platzeo Reservations
  * Plugin URI:  https://platzeo.de
  * Description: Tischreservierung mit platzeo auf Ihrer WordPress-Website: Buchungsformular, Buchungs-Button, freie Termine und Restaurant-Info als Blöcke und Shortcodes.
- * Version:     1.3.1
+ * Version:     1.3.2
  * Requires PHP: 8.0
  * Requires at least: 6.3
  * Author:      platzeo
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * ----------------------------------------------------------------*/
 
 // Keep in sync with the `Version:` header above (WordPress reads the header, code reads the constant).
-define( 'PLATZEO_VERSION', '1.3.1' );
+define( 'PLATZEO_VERSION', '1.3.2' );
 define( 'PLATZEO_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PLATZEO_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
