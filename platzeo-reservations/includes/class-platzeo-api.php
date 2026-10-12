@@ -150,7 +150,8 @@ class platzeo_Api {
 	 * @return array<string,mixed>|\WP_Error
 	 */
 	public function get_restaurant_info( string $slug, bool $force_refresh = false ): array|\WP_Error {
-		$cache_key = 'info_' . sanitize_key( $slug );
+		$lang      = self::site_lang();
+		$cache_key = 'info_' . sanitize_key( $slug ) . '_' . $lang;
 
 		if ( ! $force_refresh ) {
 			$cached = $this->cache->get( $cache_key );
@@ -159,7 +160,10 @@ class platzeo_Api {
 			}
 		}
 
-		$result = $this->request( '/restaurant/' . rawurlencode( $slug ) . '/info' );
+		// In the language of the website: a closed day comes as "Geschlossen" or
+		// "Closed". A platform that does not know the parameter ignores it and
+		// answers in German, which the info card translates itself.
+		$result = $this->request( '/restaurant/' . rawurlencode( $slug ) . '/info?' . http_build_query( array( 'lang' => $lang ) ) );
 
 		if ( is_wp_error( $result ) ) {
 			return $result;
@@ -183,9 +187,24 @@ class platzeo_Api {
 	 * @return array<string,mixed>|null
 	 */
 	public function get_last_restaurant_info( string $slug ): ?array {
-		$last = $this->cache->get( 'last_info_' . sanitize_key( $slug ) );
+		$last = $this->cache->get( 'last_info_' . sanitize_key( $slug ) . '_' . self::site_lang() );
+		if ( ! is_array( $last ) || empty( $last ) ) {
+			// Stored by 1.3.1, without the language.
+			$last = $this->cache->get( 'last_info_' . sanitize_key( $slug ) );
+		}
 
 		return is_array( $last ) && ! empty( $last ) ? $last : null;
+	}
+
+	/**
+	 * The language of the website for the platform's answers: German for a
+	 * German WordPress (de_DE, de_DE_formal, de_AT, de_CH ...), English for
+	 * every other one, as the plugin's own texts.
+	 */
+	public static function site_lang(): string {
+		$locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+
+		return 0 === strpos( (string) $locale, 'de' ) ? 'de' : 'en';
 	}
 
 	/**

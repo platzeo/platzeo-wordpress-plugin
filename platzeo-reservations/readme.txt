@@ -33,7 +33,7 @@ Unter Einstellungen → platzeo Reservations verbinden Sie die Website mit Ihrem
 * Verbinden können Inhaberinnen, Inhaber und die Restaurantleitung.
 * Das Plugin fragt nur Lesezugriff auf Restaurantdaten und freie Zeiten an. Reservierungen kann es mit dieser Verbindung weder lesen noch ändern.
 * Das **Buchungsformular und der Buchungs-Button brauchen die Verbindung nicht**; sie nutzen die öffentliche Buchungsseite Ihres Restaurants. Verfügbarkeit und Restaurant-Info lesen Daten über die Verbindung und funktionieren nur für das verbundene Restaurant.
-* Wird die Verbindung in platzeo beendet (unter „Verbundene Anwendungen“ getrennt, Passwort geändert, zwölf Monate nicht genutzt), zeigt die Einstellungsseite das an. Buchungsformular und Buchungs-Button funktionieren weiter.
+* Wird die Verbindung in platzeo beendet (im Dashboard unter Einstellungen → Anwendungen, Seite „Verbundene Anwendungen“, getrennt, Passwort geändert, zwölf Monate nicht genutzt), zeigt die Einstellungsseite das an. Buchungsformular und Buchungs-Button funktionieren weiter.
 
 = Zwei Darstellungsarten für das Buchungsformular =
 
@@ -45,9 +45,9 @@ Der Block und der Shortcode `[platzeo]` haben ein Attribut `mode`:
 Was der native Modus bewusst **nicht** kann:
 
 * **Eigenes CSS aus dem Dashboard** wird nicht angewendet. Es ist für das HTML der platzeo Buchungsseite geschrieben und passt nicht auf das native Formular. Gestalten Sie das native Formular bei Bedarf mit dem CSS Ihres Themes (Klassen `.platzeo-widget .pz-…`).
-* **Die Schrift aus dem Dashboard** wird nicht nachgeladen. Das Formular nutzt die Schrift Ihrer Website (bzw. die Dashboard-Schrift, wenn Ihre Website sie ohnehin einbindet). So lädt der Browser Ihrer Gäste keine Schrift von Dritten.
+* **Die Schrift aus dem Dashboard** wird nicht nachgeladen. Das Formular nutzt die Schrift Ihrer Website (bzw. die Dashboard-Schrift, wenn Ihre Website sie ohnehin einbindet). So lädt der Browser Ihrer Gäste keine Schrift von Dritten. platzeo stellt die Schriften der Buchungsseite auch nicht unter einer festen Adresse für andere Websites bereit.
 * **Aktivitäten und Veranstaltungen** gibt es nur im iFrame. Wenn Sie `sections` setzen, wird das Formular immer als iFrame eingebunden, auch bei `mode="native"`.
-* Eingaben über ein Neuladen der Seite hinweg merken und die Schritte über die Zurück-Taste des Browsers steuern: nur im iFrame.
+* Eingaben über ein Neuladen der Seite hinweg merken und die Schritte über die Zurück-Taste des Browsers steuern: nur im iFrame. Das native Formular beginnt nach einem Neuladen wieder bei Schritt 1, und die Zurück-Taste verlässt die Seite.
 
 Im Zweifel nehmen Sie den iFrame: Er ist immer identisch mit Ihrer platzeo Buchungsseite.
 
@@ -97,7 +97,7 @@ Das Overlay verwendet immer den iFrame.
 * `link_to` - `form` (springt zum ersten Buchungsformular auf derselben Seite; steht dort keines, öffnet sich das Overlay), `modal` (öffnet das Overlay) oder `page` (öffnet die platzeo Buchungsseite)
 * `theme` - `dark` für dunkle Seiten
 
-Die Termine werden fünf Minuten zwischengespeichert. Ein Klick wählt Datum und Uhrzeit im Formular nicht vor. Kann platzeo die Termine gerade nicht liefern, steht an ihrer Stelle ein Link „Tisch reservieren“.
+Die Termine werden fünf Minuten zwischengespeichert. Ein Klick auf einen Termin öffnet das Formular mit diesem Tag, dieser Uhrzeit und der Personenzahl, für die der Termin angezeigt wurde (zwei). Ist der Termin inzwischen vergeben, ist nur der Tag gewählt, oder nichts, wenn der ganze Tag ausgebucht ist. Das gilt für das Overlay und für ein Formular auf derselben Seite, nativ und als iFrame (ein iFrame lädt dafür neu). Kann platzeo die Termine gerade nicht liefern, steht an ihrer Stelle ein Link „Tisch reservieren“.
 
 = Attribute von [platzeo_info] =
 
@@ -106,7 +106,7 @@ Die Termine werden fünf Minuten zwischengespeichert. Ein Klick wählt Datum und
 * `layout` - `card`, `inline` oder `compact`
 * `theme` - `dark` für dunkle Seiten (helle Schrift; bei `card` mit dunkler Karte)
 
-Die Daten werden eine Stunde zwischengespeichert. Ist platzeo nicht erreichbar, zeigt die Karte bis zu eine Woche lang den zuletzt geladenen Stand.
+Die Daten werden eine Stunde zwischengespeichert. Ist platzeo nicht erreichbar, zeigt die Karte bis zu eine Woche lang den zuletzt geladenen Stand. Geschlossene Tage stehen in der Sprache der Website da („Geschlossen“ auf einer deutschen, „Closed“ auf jeder anderen). Eine Küchenart lässt sich in platzeo nicht hinterlegen; die Karte zeigt keine.
 
 = JavaScript-Ereignisse =
 
@@ -157,11 +157,13 @@ Das Plugin speichert die Verbindungsdaten (verschlüsselt) und seine Einstellung
 
 Beide Formular-Modi senden anonyme Ereignisse zum Ablauf der Buchung (Schrittwechsel, Auswahl von Datum, Uhrzeit und Personenzahl, Absenden) mit einer zufälligen Sitzungs-ID an platzeo, damit Sie im Dashboard sehen, wo Gäste abbrechen. Dazu wird die Adresse der Seite übermittelt, auf der das Formular steht (ohne Suchparameter).
 
+Jedes Buchungsformular auf einer Seite meldet seinen Aufruf selbst: Zwei Formulare zählen als zwei Aufrufe. Ausnahme: Mehrere native Formulare desselben Restaurants auf einer Seite melden zusammen einen. Unter Analytics im platzeo Dashboard zählen Sitzungen. Zwei iFrames auf einer Seite gehören zu einer Sitzung, ein natives Formular und ein iFrame auf derselben Seite zu zweien.
+
 Im iFrame-Modus lädt der Browser des Gastes die Buchungsseite von platzeo. Im nativen Modus lädt er Logo und Titelbild Ihres Restaurants von platzeo. Schriften von Drittanbietern lädt das Plugin nicht. Nennen Sie platzeo in Ihrer Datenschutzerklärung.
 
 = Was passiert beim Löschen des Plugins? =
 
-Beim Löschen über die Plugin-Verwaltung entfernt das Plugin seine Einstellungen, die Verbindungsdaten und alle zwischengespeicherten Daten aus der WordPress-Datenbank. Eine Verbindung über den platzeo Login wird dabei auch in platzeo beendet. Ist platzeo in diesem Moment nicht erreichbar, bleibt sie dort unter „Verbundene Anwendungen“ stehen, bis Sie sie trennen. Einen API-Schlüssel löschen Sie im platzeo Dashboard.
+Beim Löschen über die Plugin-Verwaltung entfernt das Plugin seine Einstellungen, die Verbindungsdaten und alle zwischengespeicherten Daten aus der WordPress-Datenbank. Eine Verbindung über den platzeo Login wird dabei auch in platzeo beendet. Ist platzeo in diesem Moment nicht erreichbar, bleibt sie dort unter Einstellungen → Anwendungen stehen, bis Sie sie trennen. Einen API-Schlüssel löschen Sie im platzeo Dashboard.
 
 == Screenshots ==
 
@@ -175,6 +177,11 @@ Beim Löschen über die Plugin-Verwaltung entfernt das Plugin seine Einstellunge
 
 = 1.3.2 =
 * Unter dem Formular steht statt der Textzeile „Powered by platzeo“ jetzt das platzeo-Abzeichen. Es nimmt die Textfarbe des Formulars an und passt so zum hellen und zum dunklen Theme.
+* Verfügbarkeit: Ein Klick auf einen freien Termin öffnet das Formular mit Tag, Uhrzeit und Personenzahl dieses Termins, im Overlay und in einem Formular auf derselben Seite. Bisher musste der Gast beides im Formular noch einmal wählen.
+* Overlay: Escape schließt es auch, während der Gast im Formular ist, und die Tab-Taste bleibt im Overlay, statt hinter ihm auf der Seite weiterzugehen.
+* Natives Formular: In schmalen Spalten stehen Beschriftung und Wert in der Zusammenfassung untereinander. Werte wie Name und E-Mail-Adresse brachen bisher mitten im Wort um.
+* Natives Formular: Ein Restaurant, das platzeo nicht kennt (ein Tippfehler im Shortcode), zeigt denselben Hinweis wie der iFrame statt einer Fehlerzeile.
+* Natives Formular und Restaurant-Info senden die Sprache der Seite mit, damit platzeo in ihr antwortet. Mit einer platzeo-Version ohne diese Angabe funktioniert alles wie bisher.
 
 = 1.3.1 =
 * Formular ohne Karte (`seamless`) im iFrame: Ohne festes Theme richtet es sich jetzt nach dem Hintergrund Ihrer Seite. Auf einer dunklen Seite war ein helles Formular bisher nicht lesbar.
@@ -236,7 +243,7 @@ Beim Löschen über die Plugin-Verwaltung entfernt das Plugin seine Einstellunge
 == Upgrade Notice ==
 
 = 1.3.2 =
-Das platzeo-Abzeichen ersetzt die Textzeile unter dem Formular. Einstellungen und Verbindungen bleiben erhalten.
+Freie Termine öffnen das Formular mit diesem Termin, das Overlay lässt sich mit Escape schließen, und das platzeo-Abzeichen ersetzt die Textzeile unter dem Formular. Einstellungen und Verbindungen bleiben erhalten.
 
 = 1.3.1 =
 Kleinere Korrekturen. Theme, Sprache und Kompakt-Modus aus den Plugin-Einstellungen gelten jetzt auch für Blöcke. Bestehende Verbindungen bleiben erhalten.

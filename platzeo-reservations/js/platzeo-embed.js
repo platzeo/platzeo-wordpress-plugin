@@ -342,6 +342,36 @@
     }
   }
 
+  // A free time of [platzeo_availability] with an iframe form on this page
+  // (link_to="form"): the browser jumps to the form, and the form loads
+  // again with the chip's slot in its address (`date`, `time`, `partySize`).
+  // It opens with that slot chosen when it is still free; a platform that
+  // does not know the three parameters opens as before.
+  document.addEventListener("click", function (e) {
+    var chip = e.target && e.target.closest ? e.target.closest('[data-action="open-form"][data-date]') : null;
+    if (!chip) return;
+    var target = document.getElementById("platzeo-booking");
+    if (!target || !target.classList.contains("platzeo-booking-widget")) return;
+    if (target.getAttribute("data-slug") !== chip.getAttribute("data-slug")) return;
+    var iframe = target.querySelector("iframe");
+    var date = chip.getAttribute("data-date") || "";
+    if (!iframe || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+    var url;
+    try {
+      url = new URL(iframe.getAttribute("src") || "", window.location.href);
+    } catch (err) {
+      return;
+    }
+    var time = chip.getAttribute("data-time") || "";
+    var party = chip.getAttribute("data-party") || "";
+    url.searchParams.set("date", date);
+    if (/^\d{2}:\d{2}$/.test(time)) url.searchParams.set("time", time);
+    else url.searchParams.delete("time");
+    if (/^\d{1,3}$/.test(party)) url.searchParams.set("partySize", party);
+    else url.searchParams.delete("partySize");
+    iframe.setAttribute("src", url.href);
+  });
+
   function cssEscape(value) {
     if (window.CSS && typeof window.CSS.escape === "function") {
       return window.CSS.escape(value);

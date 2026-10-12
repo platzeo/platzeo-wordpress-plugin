@@ -651,6 +651,9 @@ class platzeo_Shortcodes {
 
 		$today    = wp_date( 'Y-m-d' );
 		$tomorrow = wp_date( 'Y-m-d', time() + DAY_IN_SECONDS );
+		// The party size the times are for (the API says it; 2 by default).
+		$party = isset( $result['partySize'] ) ? absint( $result['partySize'] ) : 0;
+		$party = $party > 0 ? $party : 2;
 
 		// Where a chip leads (see booking_link()).
 		list( $href, $extra_attrs ) = $this->booking_link( $link_to, $slug, (string) $atts['theme'], (string) $settings['language'] );
@@ -681,6 +684,7 @@ class platzeo_Shortcodes {
 						href="<?php echo esc_url( $href ); ?>"
 						data-date="<?php echo esc_attr( $date_str ); ?>"
 						data-time="<?php echo esc_attr( $time_str ); ?>"
+						data-party="<?php echo esc_attr( (string) $party ); ?>"
 						<?php echo $extra_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_attr above. ?>
 					>
 						<?php if ( $show_date && $date_str ) : ?>
@@ -924,8 +928,9 @@ class platzeo_Shortcodes {
 						$day_label = isset( $day_names[ $day_key ] ) ? $day_names[ $day_key ] : esc_html( ucfirst( $day_key ) );
 						$is_today  = ( $day_key === $today_key );
 						$times_str = is_array( $times ) ? implode( ', ', array_map( 'sanitize_text_field', $times ) ) : sanitize_text_field( (string) $times );
-						// The API writes closed days in German.
-						if ( 'Geschlossen' === $times_str ) {
+						// A closed day: German from a platform without the language
+						// parameter, else in the language asked for.
+						if ( 'Geschlossen' === $times_str || 'Closed' === $times_str ) {
 							$times_str = __( 'Geschlossen', 'platzeo-reservations' );
 						}
 					?>

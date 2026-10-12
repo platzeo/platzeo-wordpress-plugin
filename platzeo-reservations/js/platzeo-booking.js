@@ -72,6 +72,8 @@
       embedUnavailable: "Buchung derzeit nicht verfügbar",
       phoneAvailable: "Telefonisch erreichbar:",
       contactRestaurant: "Bitte wenden Sie sich direkt an das Restaurant.",
+      noBookingHere:
+        "Unter dieser Adresse ist keine Online-Reservierung eingerichtet. Bitte wenden Sie sich direkt an das Restaurant.",
       persons: "Personen",
       person: "Person",
       date: "Datum",
@@ -205,6 +207,7 @@
       embedUnavailable: "Booking currently unavailable",
       phoneAvailable: "Reach us by phone:",
       contactRestaurant: "Please contact the restaurant directly.",
+      noBookingHere: "No online booking is set up at this address. Please contact the restaurant directly.",
       persons: "guests",
       person: "guest",
       date: "Date",
@@ -906,6 +909,7 @@
     this.config = null;
     this.loading = true;
     this.loadError = null;
+    this.notFound = false;
 
     this.sessionId = getSessionId();
 
@@ -914,8 +918,14 @@
       container.style.setProperty("--pz-primary", this.attrPrimary);
     }
 
-    // Load restaurant config, then render
-    apiGet(this.apiBase, "/api/booking/" + encodeURIComponent(this.slug))
+    // Load restaurant config, then render. With a language of its own the
+    // form asks for it, so an error (an unknown restaurant) comes in it.
+    apiGet(
+      this.apiBase,
+      "/api/booking/" +
+        encodeURIComponent(this.slug) +
+        (this.attrLang === "en" || this.attrLang === "de" ? "?lang=" + this.attrLang : ""),
+    )
       .then(function (data) {
         self.config = data || {};
         self.loading = false;
@@ -941,11 +951,33 @@
       .catch(function (err) {
         self.loading = false;
         self.loadError = translateError(err, self.lang, "");
+        // A restaurant the platform does not know (a typo in the shortcode,
+        // a restaurant that has left): the same neutral panel as the hosted
+        // embed, not an error line.
+        self.notFound = !!err && (err.status === 404 || err.code === "RESTAURANT_NOT_FOUND");
+        // Without a restaurant there is no booking language: the form's own
+        // language, else the language of the website.
+        if (!self.attrLang) {
+          self.lang = /^de/i.test(document.documentElement.lang || "") ? "de" : "en";
+          self.t = STRINGS[self.lang];
+          self.container.setAttribute("lang", self.t.htmlLang);
+        }
         self.render();
       });
 
     this.render();
   }
+
+  /**
+   * The form's language for the platform's answers (`&lang=de|en`): error
+   * sentences and words come in it. The widget still translates every known
+   * error code itself, so a platform that does not know the parameter (it
+   * ignores it) gives the same texts as before; the parameter matters for a
+   * code the widget does not know yet.
+   */
+  platzeoBooking.prototype.langParam = function () {
+    return "&lang=" + (this.lang === "en" ? "en" : "de");
+  };
 
   function isTruthyAttr(v) {
     return v !== null && v !== "" && v !== "0" && v !== "false";
@@ -1144,6 +1176,8 @@
 
     if (this.loading) {
       card.appendChild(this.renderLoading(this.t.loading));
+    } else if (!this.config && this.notFound) {
+      card.appendChild(this.renderNotFound());
     } else if (!this.config) {
       card.appendChild(
         el(
@@ -1364,6 +1398,17 @@
     var wrap = el("div", { className: "pz-loading", role: "status" });
     wrap.appendChild(el("div", { className: "pz-spinner" }));
     wrap.appendChild(el("span", null, msg));
+    return wrap;
+  };
+
+  /** No restaurant under this slug: the panel of the hosted embed's notice. */
+  platzeoBooking.prototype.renderNotFound = function () {
+    var wrap = el("div", { className: "pz-inactive" });
+    var iconWrap = el("div", { className: "pz-inactive-icon", "aria-hidden": "true" });
+    iconWrap.innerHTML = ICON.calendarX;
+    wrap.appendChild(iconWrap);
+    wrap.appendChild(el("h2", null, this.t.embedUnavailable));
+    wrap.appendChild(el("p", null, this.t.noBookingHere));
     return wrap;
   };
 
@@ -2472,7 +2517,8 @@
         "&month=" +
         (this.calMonth.month + 1) +
         "&partySize=" +
-        requestSize,
+        requestSize +
+        this.langParam(),
     )
       .then(function (data) {
         // Ignore stale responses (month / party size changed meanwhile).
@@ -2560,7 +2606,8 @@
         "/slots?date=" +
         encodeURIComponent(this.booking.date) +
         "&partySize=" +
-        this.fetchPartySize,
+        this.fetchPartySize +
+        this.langParam(),
     )
       .then(function (data) {
         if (requestKey !== self.booking.date + "|" + self.fetchPartySize) return;
@@ -2636,7 +2683,7 @@
 
     apiPost(
       this.apiBase,
-      "/api/booking/" + encodeURIComponent(this.slug) + "/reserve",
+      "/api/booking/" + encodeURIComponent(this.slug) + "/reserve?" + this.langParam().slice(1),
       payload,
     )
       .then(function (result) {
@@ -2722,6 +2769,62 @@
         if (err && err.code === "BOOKING_DISABLED") self.showClosed();
       });
   };
+
+  /**
+   * Choose a slot from outside the form: a free time of
+   * [platzeo_availability] on the same page (link_to="form"). The day, the
+   * time and the party size are taken when they can be booked; the two
+   * fetches then take back what is not free, as after a change of the party
+   * size. A day outside the calendar's range is not taken.
+   *
+   * @param {string} date  YYYY-MM-DD
+   * @param {string} time  HH:MM
+   * @param {string} party Party size the time was offered for.
+   */
+  platzeoBooking.prototype.selectSlot = function (date, time, party) {
+    if (!this.config || this.loading || this.done || this.isClosed()) return;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "") || date < this.today) return;
+    var y = parseInt(date.slice(0, 4), 10);
+    var m = parseInt(date.slice(5, 7), 10) - 1;
+    var monthIndex = y * 12 + m;
+    if (monthIndex < this.firstMonthIndex || monthIndex > this.lastMonthIndex) return;
+    var max = this.config.maxPartySize || 8;
+    var n = parseInt(party, 10);
+    // A party size the form does not take keeps the chosen one, without a time.
+    var partyOk = !party || (n >= 1 && n <= max);
+    if (party && partyOk) {
+      this.booking.partySize = n;
+      this.fetchPartySize = n;
+    }
+    if (this.partyTimer) {
+      window.clearTimeout(this.partyTimer);
+      this.partyTimer = null;
+    }
+    this.booking.date = date;
+    this.booking.time = partyOk && /^\d{2}:\d{2}$/.test(time || "") ? time : "";
+    this.calMonth = { year: y, month: m };
+    this.autoAdvanced = true;
+    if (this.step !== "datetime") {
+      this.setStep("datetime");
+    }
+    this.fetchAvailability();
+    this.fetchSlots();
+  };
+
+  // A free time with the form on this page: the browser jumps to the form
+  // (`#platzeo-booking`), and the form takes the chip's slot.
+  document.addEventListener("click", function (e) {
+    var chip = e.target && e.target.closest ? e.target.closest('[data-action="open-form"][data-date]') : null;
+    if (!chip) return;
+    var target = document.getElementById("platzeo-booking");
+    var widget = target && target._platzeoWidget;
+    if (!widget || widget.slug !== chip.getAttribute("data-slug")) return;
+    widget.selectSlot(
+      chip.getAttribute("data-date") || "",
+      chip.getAttribute("data-time") || "",
+      chip.getAttribute("data-party") || "",
+    );
+  });
 
   /* ── Auto-init ── */
 

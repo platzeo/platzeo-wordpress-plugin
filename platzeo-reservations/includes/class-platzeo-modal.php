@@ -127,6 +127,15 @@ class platzeo_Modal {
 				overscroll-behavior: contain;
 				-webkit-overflow-scrolling: touch;
 			}
+			/* Catch the focus that leaves the form's frame (platzeo-modal.js). */
+			.platzeo-modal__focus-guard {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip: rect(0 0 0 0);
+				white-space: nowrap;
+			}
 			.platzeo-modal__iframe-container iframe {
 				width: 100%;
 				min-height: 480px;

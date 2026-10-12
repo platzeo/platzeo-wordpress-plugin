@@ -1362,6 +1362,26 @@
   }
 }
 
+/* Summary in a narrow column: label above value. Side by side, a long label
+   left the value a few letters per line, and a name or an e-mail address
+   broke inside its words. One line each, the value wraps at its spaces and
+   breaks inside a word only where the word alone is wider than the card. */
+@container (max-width: 380px) {
+  .platzeo-widget .pz-summary-row {
+    display: block;
+  }
+  .platzeo-widget .pz-summary-label {
+    display: block;
+    max-width: none;
+    font-size: 12px;
+  }
+  .platzeo-widget .pz-summary-value {
+    display: block;
+    text-align: left;
+    overflow-wrap: break-word;
+  }
+}
+
 /* A column of a website under 320 px names only the step the guest is on. */
 @container (max-width: 319px) {
   .platzeo-widget .pz-card {

@@ -44,7 +44,10 @@
    * Open the modal and inject an iframe for the given restaurant.
    *
    * Query params follow the platform embed contract:
-   *   id, theme=light|dark|auto, lang=de|en, primary=<hex>, compact=1.
+   *   id, theme=light|dark|auto, lang=de|en, primary=<hex>, compact=1,
+   *   and date=YYYY-MM-DD, time=HH:MM, partySize=<n> for a free time that
+   *   was clicked (the form opens with it chosen when it is still free; a
+   *   platform without them opens the form as before).
    *
    * @param {Object} opts
    * @param {string} opts.slug
@@ -52,6 +55,9 @@
    * @param {string} [opts.lang]
    * @param {string} [opts.primary]
    * @param {boolean} [opts.compact]
+   * @param {string} [opts.date]
+   * @param {string} [opts.time]
+   * @param {string} [opts.partySize]
    */
   function openModal(opts) {
     if (!opts || !opts.slug) {
@@ -68,6 +74,11 @@
     if (opts.lang) params.set("lang", opts.lang);
     if (opts.primary) params.set("primary", opts.primary);
     if (opts.compact) params.set("compact", "1");
+    if (opts.date && /^\d{4}-\d{2}-\d{2}$/.test(opts.date)) {
+      params.set("date", opts.date);
+      if (opts.time && /^\d{2}:\d{2}$/.test(opts.time)) params.set("time", opts.time);
+      if (opts.partySize && /^\d{1,3}$/.test(opts.partySize)) params.set("partySize", opts.partySize);
+    }
 
     var src =
       apiBase +
@@ -123,6 +134,10 @@
         compactAttr === null
           ? true
           : compactAttr !== "0" && compactAttr !== "false" && compactAttr !== "",
+      // A free time of [platzeo_availability]: the form opens with it chosen.
+      date: trigger.getAttribute("data-date") || "",
+      time: trigger.getAttribute("data-time") || "",
+      partySize: trigger.getAttribute("data-party") || "",
     });
   }
 
@@ -196,9 +211,49 @@
     }
   });
 
+  // ESC inside the form: the key stays in the frame (another site), so the
+  // frame reports it (`platzeo:escape`, sent when the form did not use the
+  // key itself). Only the overlay's own frame is listened to.
+  window.addEventListener("message", function (e) {
+    if (modal.style.display === "none") return;
+    var iframe = iframeWrap.querySelector("iframe");
+    if (!iframe || e.source !== iframe.contentWindow) return;
+    var data = e.data;
+    if (data && typeof data === "object" && data.type === "platzeo:escape") {
+      closeModal();
+    }
+  });
+
   /* ----------------------------------------------------------------
    * Focus trap
    * -------------------------------------------------------------- */
+
+  // The form is a frame of another site: Tab from its last field moves the
+  // focus to whatever follows the frame in this page, and no key event of
+  // the frame reaches this page. Two focusable guards around the content
+  // catch that move and send the focus round: after the frame back to the
+  // close button, before the close button into the frame.
+  function guard(position) {
+    var el = document.createElement("span");
+    el.className = "platzeo-modal__focus-guard";
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("aria-hidden", "true");
+    el.setAttribute("data-guard", position);
+    el.addEventListener("focus", function () {
+      var iframe = iframeWrap.querySelector("iframe");
+      if (position === "end" || !iframe) {
+        closeBtn.focus();
+      } else {
+        iframe.focus();
+      }
+    });
+    return el;
+  }
+  var content = modal.querySelector(".platzeo-modal__content");
+  if (content) {
+    content.insertBefore(guard("start"), content.firstChild);
+    content.appendChild(guard("end"));
+  }
 
   modal.addEventListener("keydown", function (e) {
     if (e.key !== "Tab") {

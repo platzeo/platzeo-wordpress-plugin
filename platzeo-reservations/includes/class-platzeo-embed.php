@@ -279,7 +279,7 @@ class platzeo_Embed {
 
 		ob_start();
 		?>
-		<div class="platzeo-booking-widget"<?php echo $this->anchor_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static string. ?> data-platzeo-id="<?php echo esc_attr( $widget_id ); ?>" style="width:100%;margin:0 auto;min-height:<?php echo esc_attr( $height ); ?>px;">
+		<div class="platzeo-booking-widget"<?php echo $this->anchor_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static string. ?> data-platzeo-id="<?php echo esc_attr( $widget_id ); ?>" data-slug="<?php echo esc_attr( $a['slug'] ); ?>" style="width:100%;margin:0 auto;min-height:<?php echo esc_attr( $height ); ?>px;">
 			<iframe
 				src="<?php echo esc_url( $src ); ?>"
 				width="100%"
