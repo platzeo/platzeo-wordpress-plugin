@@ -2152,6 +2152,9 @@
       onInput: function (e) {
         self.booking[name] = e.target.value;
         self.syncGuestNext();
+        // Gone while typing. Gone only when the field is left, it moved
+        // "Weiter" up under the pointer and the click was lost.
+        if (self.errors[name]) self.validateField(name, e.target.value);
       },
       onBlur: function (e) {
         self.validateField(name, e.target.value);

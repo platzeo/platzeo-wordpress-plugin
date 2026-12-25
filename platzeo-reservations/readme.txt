@@ -177,6 +177,7 @@ Beim Löschen über die Plugin-Verwaltung entfernt das Plugin seine Einstellunge
 
 = 1.3.3 =
 * Natives Formular: Verlangt Ihr Restaurant eine Telefonnummer, steht am Feld „Telefon“ statt „Telefon (optional)“, und das Formular prüft es vor dem Absenden.
+* Natives Formular: Eine Fehlermeldung an einem Feld verschwindet schon beim Tippen. Bisher ging danach der erste Klick auf „Weiter“ manchmal verloren.
 
 = 1.3.2 =
 * Unter dem Formular steht statt der Textzeile „Powered by platzeo“ jetzt das platzeo-Abzeichen. Es nimmt die Textfarbe des Formulars an und passt so zum hellen und zum dunklen Theme.
