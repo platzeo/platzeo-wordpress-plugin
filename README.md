@@ -119,3 +119,7 @@ them.
   folder, so a stale zip fails
 - runs `build-zip.ps1`, also when the committed zip is stale, and keeps the
   zip as a build artifact for 30 days
+
+## Licence
+
+[GPL-2.0 or later](LICENSE), as WordPress itself.
