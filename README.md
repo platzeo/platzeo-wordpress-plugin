@@ -4,7 +4,7 @@ Puts a restaurant's Platzeo booking form, free times and restaurant details
 on its own WordPress site, as Gutenberg blocks or shortcodes. Guests book on
 the restaurant's site; the booking lands in the restaurant's Platzeo admin.
 
-- Current version: 1.3.2 (no git tags; the version lives in the files listed
+- Current version: 1.3.3 (no git tags; the version lives in the files listed
   under "Releasing a version")
 - Requires WordPress 6.3+ and PHP 8.0+, tested up to WordPress 7.1
 - License: GPL-2.0-or-later
@@ -101,6 +101,7 @@ them.
    powershell -ExecutionPolicy Bypass -File build-zip.ps1
    ```
 
+   or push the branch and take the zip from the artifact of the CI run.
    It refuses to build when the versions disagree or a translation file is
    missing. With the web repository checked out next to this one
    (`../web`), it writes the zip here and to `web/public/platzeo-reservations.zip`
@@ -116,4 +117,5 @@ them.
 - `php -l` on every PHP file and a JSON check of every JSON file
 - unpacks the committed zip and compares it file by file with the source
   folder, so a stale zip fails
-- runs `build-zip.ps1` and keeps the zip as a build artifact for 30 days
+- runs `build-zip.ps1`, also when the committed zip is stale, and keeps the
+  zip as a build artifact for 30 days

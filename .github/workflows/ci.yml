@@ -54,13 +54,16 @@ jobs:
           diff -r platzeo-reservations "$RUNNER_TEMP/unzipped/platzeo-reservations"
 
       # build-zip.ps1 also checks that header, constant, readme, blocks and
-      # translations agree on the version.
+      # translations agree on the version. Also after the step above failed:
+      # the artifact is the zip to commit.
       - name: Build the zip from the source
+        if: success() || failure()
         shell: pwsh
         run: |
           ./build-zip.ps1
 
       - uses: actions/upload-artifact@v4
+        if: success() || failure()
         with:
           name: platzeo-reservations
           path: platzeo-reservations.zip
