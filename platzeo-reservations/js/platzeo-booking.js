@@ -98,6 +98,7 @@
       firstName: "Vorname",
       lastName: "Nachname",
       email: "E-Mail",
+      phoneLabel: "Telefon",
       phoneOptional: "Telefon (optional)",
       occasionOptional: "Anlass (optional)",
       pleaseSelect: "Bitte wählen",
@@ -194,6 +195,7 @@
       firstNameRequired: "Vorname ist erforderlich",
       lastNameRequired: "Nachname ist erforderlich",
       emailRequired: "E-Mail ist erforderlich",
+      phoneRequired: "Telefon ist erforderlich",
       emailInvalid: "E-Mail-Adresse ist ungültig",
       slotsError: "Fehler beim Laden der Zeiten.",
       reserveError: "Reservierung fehlgeschlagen. Bitte versuchen Sie es erneut.",
@@ -227,6 +229,7 @@
       firstName: "First name",
       lastName: "Last name",
       email: "Email",
+      phoneLabel: "Phone",
       phoneOptional: "Phone (optional)",
       occasionOptional: "Occasion (optional)",
       pleaseSelect: "Please select",
@@ -322,6 +325,7 @@
       firstNameRequired: "First name is required",
       lastNameRequired: "Last name is required",
       emailRequired: "E-mail is required",
+      phoneRequired: "Phone is required",
       emailInvalid: "This e-mail address is not valid",
       slotsError: "Could not load available times.",
       reserveError: "Reservation failed. Please try again.",
@@ -1859,7 +1863,12 @@
 
   platzeoBooking.prototype.guestStepComplete = function () {
     var b = this.booking;
-    return !!(b.firstName && b.lastName && b.email);
+    return !!(b.firstName && b.lastName && b.email && (b.phone || !this.phoneRequired()));
+  };
+
+  /** Does the restaurant ask for a phone number? The server refuses a booking without it then. */
+  platzeoBooking.prototype.phoneRequired = function () {
+    return this.config.phoneVisible !== false && this.config.phoneRequired === true;
   };
 
   /** Enable or disable "Weiter" on step 2 while the guest types (no re-render). */
@@ -1924,10 +1933,10 @@
     // Email
     stack.appendChild(this.renderField("email", t.email, "email", t.emailPlaceholder));
 
-    // Phone (optional)
+    // Phone
     if (c.phoneVisible !== false) {
       stack.appendChild(
-        this.renderField("phone", t.phoneOptional, "tel", t.phonePlaceholder),
+        this.renderField("phone", this.phoneRequired() ? t.phoneLabel : t.phoneOptional, "tel", t.phonePlaceholder),
       );
     }
 
@@ -2127,7 +2136,7 @@
       placeholder: placeholder,
       maxlength: "" + (FIELD_LIMITS[name] || 255),
       inputmode: type === "email" ? "email" : type === "tel" ? "tel" : null,
-      required: name === "phone" ? null : "required",
+      required: name === "phone" && !this.phoneRequired() ? null : "required",
       "aria-invalid": this.errors[name] ? "true" : null,
       "data-pz-key": name,
       autocomplete:
@@ -2143,6 +2152,9 @@
       onInput: function (e) {
         self.booking[name] = e.target.value;
         self.syncGuestNext();
+        // Gone while typing. Gone only when the field is left, it moved
+        // "Weiter" up under the pointer and the click was lost.
+        if (self.errors[name]) self.validateField(name, e.target.value);
       },
       onBlur: function (e) {
         self.validateField(name, e.target.value);
@@ -2260,11 +2272,12 @@
       if (!v) return t.emailRequired;
       return isValidEmail(v) ? null : t.emailInvalid;
     }
+    if (name === "phone" && this.phoneRequired()) return v ? null : t.phoneRequired;
     return null;
   };
 
   platzeoBooking.prototype.validateField = function (name, value) {
-    if (name !== "firstName" && name !== "lastName" && name !== "email") return;
+    if (["firstName", "lastName", "email", "phone"].indexOf(name) === -1) return;
     this.setFieldError(name, this.guestFieldError(name, value));
   };
 
@@ -2272,7 +2285,7 @@
     var t = this.t;
     var self = this;
     var errs = {};
-    ["firstName", "lastName", "email"].forEach(function (name) {
+    ["firstName", "lastName", "email", "phone"].forEach(function (name) {
       var message = self.guestFieldError(name, self.booking[name]);
       if (message) errs[name] = message;
     });

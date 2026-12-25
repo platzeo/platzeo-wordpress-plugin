@@ -4,7 +4,7 @@ Tags: restaurant, reservation, booking, table, gastronomy
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -175,6 +175,10 @@ Beim Löschen über die Plugin-Verwaltung entfernt das Plugin seine Einstellunge
 
 == Changelog ==
 
+= 1.3.3 =
+* Natives Formular: Verlangt Ihr Restaurant eine Telefonnummer, steht am Feld „Telefon“ statt „Telefon (optional)“, und das Formular prüft es vor dem Absenden.
+* Natives Formular: Eine Fehlermeldung an einem Feld verschwindet schon beim Tippen. Bisher ging danach der erste Klick auf „Weiter“ manchmal verloren.
+
 = 1.3.2 =
 * Unter dem Formular steht statt der Textzeile „Powered by platzeo“ jetzt das platzeo-Abzeichen. Es nimmt die Textfarbe des Formulars an und passt so zum hellen und zum dunklen Theme.
 * Verfügbarkeit: Ein Klick auf einen freien Termin öffnet das Formular mit Tag, Uhrzeit und Personenzahl dieses Termins, im Overlay und in einem Formular auf derselben Seite. Bisher musste der Gast beides im Formular noch einmal wählen.
@@ -241,6 +245,9 @@ Beim Löschen über die Plugin-Verwaltung entfernt das Plugin seine Einstellunge
 * Deutsch und Englisch
 
 == Upgrade Notice ==
+
+= 1.3.3 =
+Das native Formular fragt nach der Telefonnummer, wenn Ihr Restaurant sie verlangt. Einstellungen und Verbindungen bleiben erhalten.
 
 = 1.3.2 =
 Freie Termine öffnen das Formular mit diesem Termin, das Overlay lässt sich mit Escape schließen, und das platzeo-Abzeichen ersetzt die Textzeile unter dem Formular. Einstellungen und Verbindungen bleiben erhalten.
